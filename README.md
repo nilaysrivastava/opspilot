@@ -1,5 +1,7 @@
 # OpsPilot
 
+[![ci](https://github.com/nilaysrivastava/opspilot/actions/workflows/ci.yml/badge.svg)](https://github.com/nilaysrivastava/opspilot/actions/workflows/ci.yml)
+
 **Human-in-the-loop AI automation for support operations.** You describe a task in plain
 language ("Triage T-1006", "Reply to T-1003 and apologise", "Escalate T-1002 to Ravi"). An
 agent plans the tool calls, runs the read-only ones through a **Model Context Protocol (MCP)
@@ -147,8 +149,8 @@ make lint       # ruff + mypy + eslint + tsc
   API end-to-end flow (instruction → plan → MCP → approve/reject → DB effect), parametrised over
   MCP and local transports.
 - Frontend: 3 vitest tests (component + shared contract); `next build` passes.
-- CI: `.github/workflows/ci.yml` (ruff, mypy, pytest, eslint, tsc, vitest, next build). Tests
-  never need an API key.
+- CI: `.github/workflows/ci.yml` (ruff, mypy, pytest, eslint, tsc, vitest, next build) passes on
+  GitHub Actions. Tests never need an API key.
 
 ## Limitations
 
