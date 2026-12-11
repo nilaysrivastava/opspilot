@@ -1,0 +1,8 @@
+{
+  "lora_minilm_aug": {
+    "n": 50,
+    "failures": 0,
+    "causes": {},
+    "examples": {}
+  }
+}

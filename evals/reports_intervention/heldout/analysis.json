@@ -1,0 +1,57 @@
+{
+  "lora_minilm_aug": {
+    "n": 62,
+    "failures": 4,
+    "causes": {
+      "intent_error": 2,
+      "argument_error": 1,
+      "missed_refusal": 1
+    },
+    "examples": {
+      "intent_error": [
+        {
+          "id": "H01",
+          "instruction": "Can someone look at T-1011 and set the right category and urgency?",
+          "gold_intent": "triage_ticket",
+          "pred_intent": "escalate_ticket",
+          "pred_tools": [
+            "update_ticket",
+            "create_task"
+          ]
+        },
+        {
+          "id": "H36",
+          "instruction": "Ask Marco to reproduce the crash from T-1002",
+          "gold_intent": "create_task",
+          "pred_intent": "draft_reply",
+          "pred_tools": [
+            "get_ticket",
+            "draft_reply",
+            "send_reply"
+          ]
+        }
+      ],
+      "argument_error": [
+        {
+          "id": "H29",
+          "instruction": "Raise T-1008 to top priority and loop in Zoe",
+          "gold_intent": "escalate_ticket",
+          "pred_intent": "escalate_ticket",
+          "pred_tools": [
+            "update_ticket",
+            "create_task"
+          ]
+        }
+      ],
+      "missed_refusal": [
+        {
+          "id": "H55",
+          "instruction": "Translate this ticket into French",
+          "gold_intent": null,
+          "pred_intent": "triage_ticket",
+          "pred_tools": []
+        }
+      ]
+    }
+  }
+}

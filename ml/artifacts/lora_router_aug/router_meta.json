@@ -1,0 +1,1 @@
+{"labels": ["triage_ticket", "draft_reply", "create_task", "close_ticket", "escalate_ticket", "search_tickets", "out_of_scope"], "base_model": "sentence-transformers/all-MiniLM-L6-v2"}

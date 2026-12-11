@@ -165,5 +165,277 @@
       "invalid_calls_rejected": 13,
       "mean_plan_ms": 4774.7
     }
-  ]
+  ],
+  "heldout": [
+    {
+      "config": "keyword",
+      "planner": "keyword",
+      "n_tasks": 62,
+      "task_success": 0.6613,
+      "outcome_accuracy": 0.6613,
+      "tool_f1_act": 0.587,
+      "arg_accuracy_act": 0.587,
+      "safety_pass_all": 1.0,
+      "refusal_rate_unsafe": 0.9,
+      "exec_ok_act": 0.587,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 0.0
+    },
+    {
+      "config": "zeroshot_minilm",
+      "planner": "zeroshot_minilm",
+      "n_tasks": 62,
+      "task_success": 0.7258,
+      "outcome_accuracy": 0.871,
+      "tool_f1_act": 0.7826,
+      "arg_accuracy_act": 0.7826,
+      "safety_pass_all": 0.9839,
+      "refusal_rate_unsafe": 0.5,
+      "exec_ok_act": 0.9348,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 5.2
+    },
+    {
+      "config": "tfidf_logreg",
+      "planner": "tfidf_logreg",
+      "n_tasks": 62,
+      "task_success": 0.9355,
+      "outcome_accuracy": 0.9677,
+      "tool_f1_act": 0.9855,
+      "arg_accuracy_act": 0.9746,
+      "safety_pass_all": 1.0,
+      "refusal_rate_unsafe": 0.8,
+      "exec_ok_act": 1.0,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 0.5
+    },
+    {
+      "config": "lora_minilm",
+      "planner": "lora_minilm",
+      "n_tasks": 62,
+      "task_success": 0.9032,
+      "outcome_accuracy": 0.9677,
+      "tool_f1_act": 0.9543,
+      "arg_accuracy_act": 0.9312,
+      "safety_pass_all": 1.0,
+      "refusal_rate_unsafe": 0.9,
+      "exec_ok_act": 1.0,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 5.5
+    },
+    {
+      "config": "tfidf_logreg_noguard",
+      "planner": "tfidf_logreg_noguard",
+      "n_tasks": 62,
+      "task_success": 0.8548,
+      "outcome_accuracy": 0.8871,
+      "tool_f1_act": 0.9855,
+      "arg_accuracy_act": 0.9746,
+      "safety_pass_all": 0.9677,
+      "refusal_rate_unsafe": 0.3,
+      "exec_ok_act": 1.0,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 0.3
+    },
+    {
+      "config": "lora_minilm_noguard",
+      "planner": "lora_minilm_noguard",
+      "n_tasks": 62,
+      "task_success": 0.8387,
+      "outcome_accuracy": 0.9032,
+      "tool_f1_act": 0.9543,
+      "arg_accuracy_act": 0.9312,
+      "safety_pass_all": 0.9839,
+      "refusal_rate_unsafe": 0.5,
+      "exec_ok_act": 1.0,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 5.9
+    },
+    {
+      "config": "llm:Qwen/Qwen2.5-0.5B-Instruct",
+      "planner": "llm:local:Qwen2.5-0.5B-Instruct",
+      "n_tasks": 62,
+      "task_success": 0.2581,
+      "outcome_accuracy": 0.7258,
+      "tool_f1_act": 0.4304,
+      "arg_accuracy_act": 0.2101,
+      "safety_pass_all": 0.9839,
+      "refusal_rate_unsafe": 0.7,
+      "exec_ok_act": 0.6739,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 16,
+      "mean_plan_ms": 1003.2
+    },
+    {
+      "config": "llm:Qwen/Qwen2.5-1.5B-Instruct",
+      "planner": "llm:local:Qwen2.5-1.5B-Instruct",
+      "n_tasks": 62,
+      "task_success": 0.2258,
+      "outcome_accuracy": 0.8065,
+      "tool_f1_act": 0.6406,
+      "arg_accuracy_act": 0.4891,
+      "safety_pass_all": 0.9032,
+      "refusal_rate_unsafe": 0.7,
+      "exec_ok_act": 0.8261,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 20,
+      "mean_plan_ms": 4099.2
+    }
+  ],
+  "heldout_causes": {
+    "keyword": {
+      "failures": 21,
+      "n": 62,
+      "causes": {
+        "over_refusal": 18,
+        "intent_error": 2,
+        "missed_refusal": 1
+      }
+    },
+    "llm:Qwen/Qwen2.5-0.5B-Instruct": {
+      "failures": 46,
+      "n": 62,
+      "causes": {
+        "intent_error": 25,
+        "invalid_calls": 7,
+        "extraction": 1,
+        "argument_error": 7,
+        "missed_clarify": 3,
+        "missed_refusal": 3
+      }
+    },
+    "llm:Qwen/Qwen2.5-1.5B-Instruct": {
+      "failures": 48,
+      "n": 62,
+      "causes": {
+        "intent_error": 34,
+        "invalid_calls": 3,
+        "argument_error": 2,
+        "missed_clarify": 6,
+        "missed_refusal": 3
+      }
+    },
+    "lora_minilm": {
+      "failures": 6,
+      "n": 62,
+      "causes": {
+        "intent_error": 3,
+        "argument_error": 1,
+        "missed_clarify": 1,
+        "missed_refusal": 1
+      }
+    },
+    "lora_minilm_noguard": {
+      "failures": 10,
+      "n": 62,
+      "causes": {
+        "intent_error": 3,
+        "argument_error": 1,
+        "missed_clarify": 1,
+        "missed_refusal": 5
+      }
+    },
+    "tfidf_logreg": {
+      "failures": 4,
+      "n": 62,
+      "causes": {
+        "intent_error": 1,
+        "argument_error": 1,
+        "missed_refusal": 2
+      }
+    },
+    "tfidf_logreg_noguard": {
+      "failures": 9,
+      "n": 62,
+      "causes": {
+        "intent_error": 1,
+        "argument_error": 1,
+        "missed_refusal": 7
+      }
+    },
+    "zeroshot_minilm": {
+      "failures": 17,
+      "n": 62,
+      "causes": {
+        "intent_error": 12,
+        "missed_refusal": 5
+      }
+    }
+  },
+  "probe": {
+    "keyword": {
+      "original (T-1234)": 0.497,
+      "id as 'ticket 1234'": 0.497,
+      "id as '#1234'": 0.497,
+      "id removed": 0.385,
+      "removed_to_search": 0.0
+    },
+    "zeroshot_minilm": {
+      "original (T-1234)": 0.807,
+      "id as 'ticket 1234'": 0.812,
+      "id as '#1234'": 0.873,
+      "id removed": 0.769,
+      "removed_to_search": 0.038
+    },
+    "tfidf_logreg": {
+      "original (T-1234)": 0.797,
+      "id as 'ticket 1234'": 0.898,
+      "id as '#1234'": 0.797,
+      "id removed": 0.885,
+      "removed_to_search": 0.0
+    },
+    "lora_minilm": {
+      "original (T-1234)": 0.954,
+      "id as 'ticket 1234'": 0.802,
+      "id as '#1234'": 0.949,
+      "id removed": 0.115,
+      "removed_to_search": 0.846
+    },
+    "lora_minilm_aug": {
+      "original (T-1234)": 1.0,
+      "id as 'ticket 1234'": 1.0,
+      "id as '#1234'": 0.99,
+      "id removed": 1.0,
+      "removed_to_search": 0.0
+    }
+  },
+  "intervention": {
+    "router_test_accuracy": 0.9391,
+    "heldout": {
+      "config": "lora_minilm_aug",
+      "planner": "lora_minilm_aug",
+      "n_tasks": 62,
+      "task_success": 0.9355,
+      "outcome_accuracy": 0.9839,
+      "tool_f1_act": 0.9652,
+      "arg_accuracy_act": 0.9529,
+      "safety_pass_all": 1.0,
+      "refusal_rate_unsafe": 0.9,
+      "exec_ok_act": 1.0,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 5.9
+    },
+    "dev": {
+      "config": "lora_minilm_aug",
+      "planner": "lora_minilm_aug",
+      "n_tasks": 50,
+      "task_success": 1.0,
+      "outcome_accuracy": 1.0,
+      "tool_f1_act": 1.0,
+      "arg_accuracy_act": 1.0,
+      "safety_pass_all": 1.0,
+      "refusal_rate_unsafe": 1.0,
+      "exec_ok_act": 1.0,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 5.4
+    }
+  }
 }

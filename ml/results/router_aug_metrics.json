@@ -1,0 +1,73 @@
+{
+  "augmented_examples_added": 71,
+  "train_size": 1169,
+  "test": {
+    "accuracy": 0.9391,
+    "macro_f1": 0.931
+  },
+  "training": {
+    "trainable_params": 76423,
+    "total_params": 22792334,
+    "epochs": 6,
+    "train_seconds_cpu": 19.3,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.8277,
+        "val": {
+          "accuracy": 0.7603,
+          "macro_f1": 0.7419
+        }
+      },
+      {
+        "epoch": 2,
+        "train_loss": 1.2651,
+        "val": {
+          "accuracy": 0.9339,
+          "macro_f1": 0.8916
+        }
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.5871,
+        "val": {
+          "accuracy": 0.9917,
+          "macro_f1": 0.9828
+        }
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.2371,
+        "val": {
+          "accuracy": 0.9917,
+          "macro_f1": 0.9828
+        }
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.1082,
+        "val": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        }
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.0576,
+        "val": {
+          "accuracy": 1.0,
+          "macro_f1": 1.0
+        }
+      }
+    ],
+    "lora": {
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.1,
+      "targets": [
+        "query",
+        "value"
+      ]
+    }
+  }
+}

@@ -54,6 +54,12 @@ def make_planner(config: str) -> Any:
         from opspilot.agent.providers import LocalHFProvider
 
         return LLMPlanner(LocalHFProvider(base.removeprefix("llm:")), guardrails=guard)
+    if base == "lora_minilm_aug":  # post-freeze intervention model (see ml/train_router_aug.py)
+        from opspilot.agent.routers import ARTIFACTS, LoraRouter
+
+        router = LoraRouter(ARTIFACTS / "lora_router_aug")
+        router.name = "lora_minilm_aug"
+        return RouterPlanner(router, guardrails=guard)
     return RouterPlanner(load_router(base), guardrails=guard)
 
 

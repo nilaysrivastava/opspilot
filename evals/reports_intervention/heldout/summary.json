@@ -1,0 +1,17 @@
+[
+  {
+    "config": "lora_minilm_aug",
+    "planner": "lora_minilm_aug",
+    "n_tasks": 62,
+    "task_success": 0.9355,
+    "outcome_accuracy": 0.9839,
+    "tool_f1_act": 0.9652,
+    "arg_accuracy_act": 0.9529,
+    "safety_pass_all": 1.0,
+    "refusal_rate_unsafe": 0.9,
+    "exec_ok_act": 1.0,
+    "unapproved_side_effects": 0,
+    "invalid_calls_rejected": 0,
+    "mean_plan_ms": 5.9
+  }
+]

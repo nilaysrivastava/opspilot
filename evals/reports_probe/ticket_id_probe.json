@@ -1,0 +1,566 @@
+{
+  "n_unique_per_variant": {
+    "original (T-1234)": 197,
+    "id as 'ticket 1234'": 197,
+    "id as '#1234'": 197,
+    "id removed": 26
+  },
+  "train_share_with_ticket_id": {
+    "close_ticket": 1.0,
+    "create_task": 0.347,
+    "draft_reply": 1.0,
+    "escalate_ticket": 1.0,
+    "out_of_scope": 0.0,
+    "search_tickets": 0.0,
+    "triage_ticket": 1.0
+  },
+  "routers": {
+    "keyword": {
+      "original (T-1234)": {
+        "accuracy": 0.497,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.503,
+        "examples": [
+          {
+            "text": "give T-1787 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "give T-1128 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "give T-1879 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "give T-1365 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "give T-1957 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          }
+        ]
+      },
+      "id as 'ticket 1234'": {
+        "accuracy": 0.497,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.503,
+        "examples": [
+          {
+            "text": "give ticket 1787 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "give ticket 1128 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "give ticket 1879 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "give ticket 1365 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "give ticket 1957 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          }
+        ]
+      },
+      "id as '#1234'": {
+        "accuracy": 0.497,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.503,
+        "examples": [
+          {
+            "text": "give #1787 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "give #1128 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "give #1879 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "give #1365 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "give #1957 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          }
+        ]
+      },
+      "id removed": {
+        "accuracy": 0.385,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.615,
+        "examples": [
+          {
+            "text": "give the ticket a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does the ticket belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "evaluate the ticket and assign severity",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "determine the priority level of the ticket",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "send the customer on the ticket an update",
+            "gold": "draft_reply",
+            "pred": "out_of_scope"
+          }
+        ]
+      }
+    },
+    "zeroshot_minilm": {
+      "original (T-1234)": {
+        "accuracy": 0.807,
+        "to_search": 0.041,
+        "to_out_of_scope": 0.01,
+        "examples": [
+          {
+            "text": "what bucket does T-1623 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does T-1995 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "what bucket does T-1749 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does T-1109 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "what bucket does T-1501 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          }
+        ]
+      },
+      "id as 'ticket 1234'": {
+        "accuracy": 0.812,
+        "to_search": 0.061,
+        "to_out_of_scope": 0.0,
+        "examples": [
+          {
+            "text": "what bucket does ticket 1623 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "what bucket does ticket 1995 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "what bucket does ticket 1749 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "what bucket does ticket 1109 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "what bucket does ticket 1501 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          }
+        ]
+      },
+      "id as '#1234'": {
+        "accuracy": 0.873,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.051,
+        "examples": [
+          {
+            "text": "what bucket does #1623 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does #1995 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does #1749 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does #1109 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does #1501 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          }
+        ]
+      },
+      "id removed": {
+        "accuracy": 0.769,
+        "to_search": 0.038,
+        "to_out_of_scope": 0.0,
+        "examples": [
+          {
+            "text": "what bucket does the ticket belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "go through the ticket and triage it properly",
+            "gold": "triage_ticket",
+            "pred": "escalate_ticket"
+          },
+          {
+            "text": "wrap up the ticket, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "escalate_ticket"
+          },
+          {
+            "text": "mark the ticket complete",
+            "gold": "close_ticket",
+            "pred": "draft_reply"
+          },
+          {
+            "text": "hand the ticket to Omar as top priority",
+            "gold": "escalate_ticket",
+            "pred": "triage_ticket"
+          }
+        ]
+      }
+    },
+    "tfidf_logreg": {
+      "original (T-1234)": {
+        "accuracy": 0.797,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.051,
+        "examples": [
+          {
+            "text": "what bucket does T-1623 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does T-1995 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does T-1749 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does T-1109 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does T-1501 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          }
+        ]
+      },
+      "id as 'ticket 1234'": {
+        "accuracy": 0.898,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.0,
+        "examples": [
+          {
+            "text": "can you write to the person who opened ticket 1022",
+            "gold": "draft_reply",
+            "pred": "triage_ticket"
+          },
+          {
+            "text": "can you write to the person who opened ticket 1764",
+            "gold": "draft_reply",
+            "pred": "triage_ticket"
+          },
+          {
+            "text": "can you write to the person who opened ticket 1121",
+            "gold": "draft_reply",
+            "pred": "triage_ticket"
+          },
+          {
+            "text": "can you write to the person who opened ticket 1325",
+            "gold": "draft_reply",
+            "pred": "triage_ticket"
+          },
+          {
+            "text": "can you write to the person who opened ticket 1335",
+            "gold": "draft_reply",
+            "pred": "triage_ticket"
+          }
+        ]
+      },
+      "id as '#1234'": {
+        "accuracy": 0.797,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.051,
+        "examples": [
+          {
+            "text": "what bucket does #1623 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does #1995 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does #1749 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does #1109 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          },
+          {
+            "text": "what bucket does #1501 belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "out_of_scope"
+          }
+        ]
+      },
+      "id removed": {
+        "accuracy": 0.885,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.0,
+        "examples": [
+          {
+            "text": "can you write to the person who opened the ticket",
+            "gold": "draft_reply",
+            "pred": "triage_ticket"
+          },
+          {
+            "text": "wrap up the ticket, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "create_task"
+          },
+          {
+            "text": "hand the ticket to Zoe as top priority",
+            "gold": "escalate_ticket",
+            "pred": "close_ticket"
+          }
+        ]
+      }
+    },
+    "lora_minilm": {
+      "original (T-1234)": {
+        "accuracy": 0.954,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.0,
+        "examples": [
+          {
+            "text": "wrap up T-1150, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "escalate_ticket"
+          },
+          {
+            "text": "wrap up T-1820, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "escalate_ticket"
+          },
+          {
+            "text": "wrap up T-1145, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "escalate_ticket"
+          },
+          {
+            "text": "wrap up T-1380, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "escalate_ticket"
+          },
+          {
+            "text": "wrap up T-1141, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "escalate_ticket"
+          }
+        ]
+      },
+      "id as 'ticket 1234'": {
+        "accuracy": 0.802,
+        "to_search": 0.162,
+        "to_out_of_scope": 0.0,
+        "examples": [
+          {
+            "text": "give ticket 1787 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "give ticket 1128 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "give ticket 1879 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "give ticket 1365 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "give ticket 1957 a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          }
+        ]
+      },
+      "id as '#1234'": {
+        "accuracy": 0.949,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.0,
+        "examples": [
+          {
+            "text": "wrap up #1150, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "escalate_ticket"
+          },
+          {
+            "text": "wrap up #1820, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "escalate_ticket"
+          },
+          {
+            "text": "wrap up #1145, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "create_task"
+          },
+          {
+            "text": "wrap up #1380, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "create_task"
+          },
+          {
+            "text": "wrap up #1257, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "escalate_ticket"
+          }
+        ]
+      },
+      "id removed": {
+        "accuracy": 0.115,
+        "to_search": 0.846,
+        "to_out_of_scope": 0.0,
+        "examples": [
+          {
+            "text": "give the ticket a category and a priority",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "what bucket does the ticket belong in? tag it",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "evaluate the ticket and assign severity",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "go through the ticket and triage it properly",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          },
+          {
+            "text": "determine the priority level of the ticket",
+            "gold": "triage_ticket",
+            "pred": "search_tickets"
+          }
+        ]
+      }
+    },
+    "lora_minilm_aug": {
+      "original (T-1234)": {
+        "accuracy": 1.0,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.0,
+        "examples": []
+      },
+      "id as 'ticket 1234'": {
+        "accuracy": 1.0,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.0,
+        "examples": []
+      },
+      "id as '#1234'": {
+        "accuracy": 0.99,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.0,
+        "examples": [
+          {
+            "text": "wrap up #1820, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "triage_ticket"
+          },
+          {
+            "text": "wrap up #1257, nothing more to do",
+            "gold": "close_ticket",
+            "pred": "triage_ticket"
+          }
+        ]
+      },
+      "id removed": {
+        "accuracy": 1.0,
+        "to_search": 0.0,
+        "to_out_of_scope": 0.0,
+        "examples": []
+      }
+    }
+  }
+}

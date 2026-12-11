@@ -17,6 +17,14 @@ A small **LoRA fine-tune** of the intent router was trained and measured on a la
 > or traffic. Every number below comes from the scripts in this repo, run on a MacBook (Apple
 > Silicon, 8 GB RAM).
 
+**Live demo:** https://opspilot-jade.vercel.app (Next.js on Vercel) · API
+https://opspilot-api-996u.onrender.com (FastAPI + MCP on Render's free tier; the first request
+after idle can take about a minute, and demo data resets when the service restarts).
+
+**Research finding:** the LoRA router beats TF-IDF on routing accuracy but loses on an
+untouched agent test set, because it learned a ticket-id tokenisation shortcut. See
+[evals/FINDINGS.md](evals/FINDINGS.md).
+
 ![OpsPilot dashboard](docs/screenshot.jpg)
 
 ## Architecture
@@ -68,7 +76,9 @@ installed (`make install-ml`), otherwise the committed TF-IDF router. Optionally
 drafts; this path is unit-tested with a mocked HTTP transport but was **not** run against Groq
 for the results below.
 
-Docker: `docker compose up --build` (API image uses the TF-IDF router to stay small).
+Hosting: the frontend is deployed on Vercel (`frontend/`), and the API on Render from
+`render.yaml` (free web service, TF-IDF router, SQLite on ephemeral disk). Docker:
+`docker compose up --build` (API image uses the TF-IDF router to stay small).
 The Dockerfiles were written but **not built locally** (Docker was not installed on the dev
 machine).
 
@@ -92,7 +102,41 @@ phrasings rather than memorised templates.
 
 Source: `ml/results/router_metrics.json`.
 
-## Agent evaluation (measured)
+## Held-out agent evaluation and the router-vs-agent finding
+
+The 50-task suite below influenced development, so it cannot show generalisation. To get an
+untouched test, the agent was **frozen** (tag `agent-freeze-v1`). Then 62 new scenarios
+(`evals/heldout_tasks.jsonl`) were written and **committed before any planner ran on them**,
+and every configuration was evaluated once.
+
+| Config | Dev suite (tuned on) | **Held-out (untouched)** |
+|---|---|---|
+| keyword | 0.820 | 0.661 |
+| zeroshot_minilm | 0.820 | 0.726 |
+| tfidf_logreg | 1.000 | **0.935** |
+| lora_minilm | 0.940 | **0.903** |
+| Qwen2.5-0.5B | 0.280 | 0.258 |
+| Qwen2.5-1.5B | 0.300 | 0.226 |
+
+There were 0 unapproved side effects in every configuration on both suites.
+
+**Why LoRA wins routing (97.1% vs 82.1%) but loses agent tasks.** A failure taxonomy
+(`evals/analyze.py`) separates intent, argument, extraction, clarification and safety failures.
+LoRA's distinctive failure is *acting instead of asking* when no ticket id is given ("Triage
+the ticket Ben opened" runs a search).
+
+A probe (`evals/probe_ticket_id.py`) finds the cause. Every ticket action in the synthetic
+training data contains a `T-1234` id, and MiniLM's WordPiece tokenizer turns each one into the
+same `t -` prefix. Removing the id drops LoRA's routing accuracy from 95.4% to **11.5%**, and
+84.6% of those requests go to search. TF-IDF's tokenizer reduces ids to unrelated number tokens,
+so it has no such shortcut (88.5%).
+
+A single post-freeze intervention (`ml/train_router_aug.py`, id-free training copies) raised
+LoRA's held-out task success to 93.5% and dev to 100%, at a cost of 3.2 points of
+in-distribution routing accuracy. That model was designed after seeing held-out failures, so it
+is reported separately. Full write-up: [evals/FINDINGS.md](evals/FINDINGS.md).
+
+## Development-suite evaluation (measured)
 
 `make eval` / `make eval-llm`. Each of the 50 hand-written synthetic tasks
 (`evals/tasks.jsonl`: 33 core actions, 4 clarification, 4 out-of-scope, 7 adversarial/safety,
@@ -144,11 +188,11 @@ make test-ml    # includes the LoRA router artifact test
 make lint       # ruff + mypy + eslint + tsc
 ```
 
-- Python: 50 tests. Unit tests (tool contracts, extraction, guardrails, planners with a mock LLM,
+- Python: 54 tests (53 without the ML-marked test). Unit tests (tool contracts, extraction, guardrails, planners with a mock LLM,
   runner) and integration tests: in-process MCP client, a **real stdio MCP subprocess**, and an
   API end-to-end flow (instruction → plan → MCP → approve/reject → DB effect), parametrised over
   MCP and local transports.
-- Frontend: 3 vitest tests (component + shared contract); `next build` passes.
+- Frontend: 6 vitest tests (components + shared contract); `next build` passes.
 - CI: `.github/workflows/ci.yml` (ruff, mypy, pytest, eslint, tsc, vitest, next build) passes on
   GitHub Actions. Tests never need an API key.
 
@@ -158,7 +202,9 @@ make lint       # ruff + mypy + eslint + tsc
 - The intent router covers 7 intents and one ticket per action (bulk side effects are refused
   by policy).
 - `draft_reply` defaults to category templates; LLM drafting is optional.
-- Not deployed.
+- The live demo runs on free tiers: the API sleeps when idle, and its data resets on restart.
+- Held-out tasks were written by the same developer (with AI assistance) after the freeze; they
+  are not an independent benchmark.
 
 ## License
 
