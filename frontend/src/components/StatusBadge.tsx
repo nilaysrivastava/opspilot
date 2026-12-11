@@ -2,6 +2,10 @@ const TONE: Record<string, string> = {
   executed: "ok",
   approved: "ok",
   completed: "ok",
+  resolved: "ok",
+  closed: "muted",
+  open: "info",
+  pending: "warn",
   pending_approval: "warn",
   awaiting_approval: "warn",
   needs_clarification: "warn",
@@ -9,8 +13,22 @@ const TONE: Record<string, string> = {
   skipped: "muted",
   refused: "bad",
   failed: "bad",
+  urgent: "bad",
+  high: "warn",
+  medium: "info",
+  low: "muted",
 };
 
-export function StatusBadge({ value }: { value: string }) {
-  return <span className={`badge badge-${TONE[value] ?? "muted"}`}>{value.replace(/_/g, " ")}</span>;
+const LABEL: Record<string, string> = {
+  pending_approval: "needs approval",
+  awaiting_approval: "awaiting approval",
+  needs_clarification: "needs clarification",
+};
+
+export function StatusBadge({ value, plain }: { value: string; plain?: boolean }) {
+  return (
+    <span className={`badge tone-${TONE[value] ?? "muted"}${plain ? " plain" : ""}`}>
+      {LABEL[value] ?? value.replace(/_/g, " ")}
+    </span>
+  );
 }

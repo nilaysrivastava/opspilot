@@ -50,3 +50,32 @@ def test_approved_task_and_refusals(client):
     assert refused["status"] == "refused" and refused["actions"] == []
     assert len(client.get("/api/runs").json()) == 2
     assert client.get("/api/tools").json()["tools"][0]["name"] == "search_tickets"
+
+
+def test_ticket_detail_stats_and_reset(client):
+    run = client.post("/api/runs", json={"instruction": "Escalate T-1002 to Ravi"}).json()
+    stats = client.get("/api/stats").json()
+    assert stats["pending_approvals"] == 2 and stats["runs"] == 1
+    detail = client.get("/api/tickets/T-1002").json()
+    assert detail["ticket"]["id"] == "T-1002"
+    assert [r["id"] for r in detail["runs"]] == [run["id"]]
+    assert client.get("/api/tickets/T-9999").status_code == 404
+    for a in run["actions"]:
+        client.post(f"/api/actions/{a['id']}/approve")
+    assert client.get("/api/tickets/T-1002").json()["tasks"][0]["assignee"] == "Ravi"
+    assert client.post("/api/demo/reset").json()["ok"]
+    after = client.get("/api/stats").json()
+    assert after["runs"] == 0 and after["tasks"] == 0 and after["pending_approvals"] == 0
+    assert client.get("/api/tickets/T-1002").json()["ticket"]["priority"] is None
+
+
+def test_rate_limit():
+    from opspilot.api import RateLimiter
+
+    rl = RateLimiter(2)
+    rl.check("a")
+    rl.check("a")
+    with pytest.raises(Exception) as exc:
+        rl.check("a")
+    assert getattr(exc.value, "status_code", None) == 429
+    rl.check("b")

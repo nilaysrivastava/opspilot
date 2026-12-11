@@ -45,3 +45,16 @@ def test_frontend_schema_copy_is_in_sync():
 
     p = Path(__file__).parents[1] / "frontend" / "src" / "generated" / "tools.json"
     assert json.loads(p.read_text()) == export_json_schema(), "run `make schema`"
+
+
+def test_frontend_eval_copy_is_in_sync():
+    import importlib.util
+    from pathlib import Path
+
+    root = Path(__file__).parents[1]
+    spec = importlib.util.spec_from_file_location(
+        "export_frontend_data", root / "scripts" / "export_frontend_data.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    current = json.loads((root / "frontend/src/generated/evals.json").read_text())
+    assert current == mod.eval_data(), "run `make schema`"

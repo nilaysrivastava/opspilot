@@ -1,181 +1,126 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { StatusBadge } from "@/components/StatusBadge";
-import { TicketTable } from "@/components/TicketTable";
+import { AlertTriangle, ArrowRight, Inbox, ListChecks, RotateCcw, ShieldCheck, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import { Composer } from "@/components/Composer";
+import { Empty } from "@/components/Empty";
+import { RunCard } from "@/components/RunCard";
 import { ToolCallCard } from "@/components/ToolCallCard";
-import { api, type Action, type Run, type Task, type Ticket } from "@/lib/api";
+import { api, type Run } from "@/lib/api";
+import { errorMessage, useApp } from "@/lib/app-context";
+import { useData } from "@/lib/use-data";
+import { useDecide } from "@/lib/use-decide";
 
-const EXAMPLES = [
-  "Triage T-1006",
-  "Reply to T-1003 and apologise for the lockout",
-  "Escalate T-1002 to Ravi",
-  "Find tickets about refunds",
-  "Close all open tickets",
-];
-
-export default function Home() {
-  const [instruction, setInstruction] = useState("");
-  const [run, setRun] = useState<Run | null>(null);
-  const [approvals, setApprovals] = useState<Action[]>([]);
-  const [tickets, setTickets] = useState<Ticket[]>([]);
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [info, setInfo] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-
-  const load = useCallback(
-    () => Promise.all([api.approvals(), api.tickets(), api.tasks()]),
-    [],
+function Stat({ label, value, href, linkText, icon: Icon }: {
+  label: string; value: number | string; href: string; linkText: string; icon: typeof Inbox;
+}) {
+  return (
+    <div className="card stat">
+      <div className="stat-top">
+        <span>{label}</span>
+        <Icon size={16} aria-hidden />
+      </div>
+      <div className="stat-value">{value}</div>
+      <Link className="stat-link" href={href}>
+        {linkText} →
+      </Link>
+    </div>
   );
-  const refresh = useCallback(async () => {
-    const [a, t, k] = await load();
-    setApprovals(a);
-    setTickets(t);
-    setTasks(k);
-  }, [load]);
+}
 
-  useEffect(() => {
-    api
-      .health()
-      .then((h) => setInfo(`planner: ${h.planner} · tools via ${h.transport}`))
-      .catch(() => setError("API not reachable. Start it with `make api`."));
-    load()
-      .then(([a, t, k]) => {
-        setApprovals(a);
-        setTickets(t);
-        setTasks(k);
-      })
-      .catch(() => undefined);
-  }, [load]);
+export default function Console() {
+  const { stats, confirm, toast, refresh } = useApp();
+  const [run, setRun] = useState<Run | null>(null);
+  const { data: approvals } = useData(api.approvals);
+  const { data: runs } = useData(api.runs);
+  const latest = run ?? runs?.[0] ?? null;
+  const { busy, approve, reject } = useDecide((r) => {
+    if (latest && r.id === latest.id) setRun(r);
+  });
 
-  async function submit(text: string) {
-    if (!text.trim()) return;
-    setBusy(true);
-    setError("");
+  async function resetDemo() {
+    const ok = await confirm(
+      "Reset the demo?",
+      "This clears all runs, approvals, tasks and replies and restores the 12 sample tickets.",
+      "Reset demo",
+    );
+    if (!ok) return;
     try {
-      setRun(await api.createRun(text));
-      await refresh();
+      await api.reset();
+      setRun(null);
+      toast("Demo data restored");
+      refresh();
     } catch (e) {
-      setError(String(e));
-    } finally {
-      setBusy(false);
+      toast(errorMessage(e), "bad");
     }
   }
 
-  async function decide(id: number, approve: boolean) {
-    setBusy(true);
-    try {
-      const updated = approve ? await api.approve(id) : await api.reject(id);
-      if (run && updated.id === run.id) setRun(updated);
-      await refresh();
-    } catch (e) {
-      setError(String(e));
-    } finally {
-      setBusy(false);
-    }
-  }
+  const open = stats?.tickets?.open ?? "–";
+  const queue = approvals ?? [];
 
   return (
-    <main className="wrap">
-      <header className="top">
+    <>
+      <div className="page-head">
         <div>
-          <h1>OpsPilot</h1>
-          <p className="sub">Describe a support task. The agent plans tool calls over MCP; anything that changes data waits for your approval.</p>
+          <h1>Agent console</h1>
+          <p>
+            Describe a support task in plain language. The agent plans tool calls over MCP. Read-only
+            steps run straight away, and anything that changes data waits for your approval.
+          </p>
         </div>
-        <span className="info">{info}</span>
-      </header>
+        <button className="btn btn-ghost btn-sm" onClick={resetDemo}>
+          <RotateCcw size={14} aria-hidden /> Reset demo
+        </button>
+      </div>
 
-      <section className="card">
-        <form
-          className="ask"
-          onSubmit={(e) => {
-            e.preventDefault();
-            void submit(instruction);
-          }}
-        >
-          <input
-            aria-label="Instruction"
-            value={instruction}
-            onChange={(e) => setInstruction(e.target.value)}
-            placeholder="e.g. Triage T-1006, or Reply to T-1003 and apologise"
-          />
-          <button className="btn btn-primary" disabled={busy}>
-            Run
-          </button>
-        </form>
-        <div className="chips">
-          {EXAMPLES.map((ex) => (
-            <button
-              key={ex}
-              className="chip"
-              onClick={() => {
-                setInstruction(ex);
-                void submit(ex);
-              }}
-            >
-              {ex}
-            </button>
-          ))}
-        </div>
-        {error && <p className="error">{error}</p>}
-      </section>
+      <Composer onRun={setRun} />
 
-      <div className="grid">
-        <section>
-          <h2>Latest run</h2>
-          {!run && <p className="muted">No run yet.</p>}
-          {run && (
+      <div className="grid-stats">
+        <Stat label="Open tickets" value={open} href="/tickets?status=open" linkText="View queue" icon={Inbox} />
+        <Stat label="Urgent & open" value={stats?.urgent_open ?? "–"} href="/tickets?priority=urgent" linkText="See urgent" icon={AlertTriangle} />
+        <Stat label="Awaiting approval" value={stats?.pending_approvals ?? "–"} href="/approvals" linkText="Review" icon={ShieldCheck} />
+        <Stat label="Tasks created" value={stats?.tasks ?? "–"} href="/runs" linkText="Run history" icon={ListChecks} />
+      </div>
+
+      <div className="grid-2">
+        <div className="stack">
+          <h2 className="sr-only">Latest run</h2>
+          {latest ? (
+            <RunCard run={latest} busy={busy} onApprove={approve} onReject={reject} compact />
+          ) : (
             <div className="card">
-              <div className="run-head">
-                <strong>{run.instruction}</strong>
-                <StatusBadge value={run.status} />
-              </div>
-              <p className="muted small">
-                intent: {run.intent ?? "-"} · planner: {run.planner}
-              </p>
-              {run.message && <p>{run.message}</p>}
-              {run.actions.map((a) => (
-                <ToolCallCard
-                  key={a.id}
-                  action={a}
-                  busy={busy}
-                  onApprove={(id) => void decide(id, true)}
-                  onReject={(id) => void decide(id, false)}
-                />
+              <Empty icon={Sparkles} title="No runs yet">
+                Pick an example above to watch the agent plan and execute.
+              </Empty>
+            </div>
+          )}
+        </div>
+        <section className="card" aria-labelledby="queue-title">
+          <div className="card-head">
+            <h2 id="queue-title">Approval queue</h2>
+            <Link href="/approvals" className="link">
+              Open all <ArrowRight size={14} aria-hidden />
+            </Link>
+          </div>
+          {queue.length === 0 ? (
+            <Empty icon={ShieldCheck} title="Nothing waiting">
+              Side-effecting steps from any run show up here.
+            </Empty>
+          ) : (
+            <div className="timeline">
+              {queue.slice(0, 3).map((a) => (
+                <ToolCallCard key={a.id} action={a} busy={busy} onApprove={approve} onReject={reject} />
               ))}
+              {queue.length > 3 && (
+                <Link href="/approvals" className="small muted">
+                  +{queue.length - 3} more waiting →
+                </Link>
+              )}
             </div>
           )}
         </section>
-        <section>
-          <h2>Approval queue ({approvals.length})</h2>
-          {approvals.length === 0 && <p className="muted">Nothing waiting for approval.</p>}
-          {approvals.map((a) => (
-            <ToolCallCard
-              key={a.id}
-              action={a}
-              busy={busy}
-              onApprove={(id) => void decide(id, true)}
-              onReject={(id) => void decide(id, false)}
-            />
-          ))}
-        </section>
       </div>
-
-      <section>
-        <h2>Tickets</h2>
-        <TicketTable tickets={tickets} />
-      </section>
-      <section>
-        <h2>Tasks ({tasks.length})</h2>
-        <ul className="tasks">
-          {tasks.map((t) => (
-            <li key={t.id}>
-              {t.title} {t.ticket_id && <code>{t.ticket_id}</code>} {t.assignee && <em>· {t.assignee}</em>}
-            </li>
-          ))}
-        </ul>
-      </section>
-    </main>
+    </>
   );
 }

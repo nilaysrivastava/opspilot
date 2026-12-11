@@ -8,7 +8,7 @@ install-ml:         ## + torch/transformers/peft for training and local LLM eval
 	uv sync --extra ml
 
 schema:             ## regenerate the frontend copy of the shared tool contracts
-	uv run python -c "from opspilot_tools import export_json_schema; export_json_schema('frontend/src/generated/tools.json')"
+	uv run python scripts/export_frontend_data.py
 
 api:                ## FastAPI on :8000 (agent reaches tools through the MCP server over stdio)
 	uv run uvicorn opspilot.api:app --reload --port 8000

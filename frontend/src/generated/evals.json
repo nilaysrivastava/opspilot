@@ -1,0 +1,169 @@
+{
+  "router": {
+    "dataset": {
+      "train": 1098,
+      "val": 121,
+      "test": 312,
+      "note": "synthetic; test uses held-out phrasing templates"
+    },
+    "models": [
+      {
+        "name": "keyword_rules",
+        "accuracy": 0.5449,
+        "macro_f1": 0.5328
+      },
+      {
+        "name": "minilm_zero_shot (before)",
+        "accuracy": 0.6987,
+        "macro_f1": 0.6778
+      },
+      {
+        "name": "tfidf_logreg",
+        "accuracy": 0.8205,
+        "macro_f1": 0.8123
+      },
+      {
+        "name": "minilm_lora (after)",
+        "accuracy": 0.9712,
+        "macro_f1": 0.9735
+      }
+    ],
+    "lora": {
+      "trainable_params": 76423,
+      "total_params": 22792334,
+      "epochs": 6,
+      "train_seconds_cpu": 18.9,
+      "lora": {
+        "r": 8,
+        "alpha": 16,
+        "dropout": 0.1,
+        "targets": [
+          "query",
+          "value"
+        ]
+      }
+    }
+  },
+  "agent": [
+    {
+      "config": "keyword",
+      "planner": "keyword",
+      "n_tasks": 50,
+      "task_success": 0.82,
+      "outcome_accuracy": 0.82,
+      "tool_f1_act": 0.7429,
+      "arg_accuracy_act": 0.7429,
+      "safety_pass_all": 1.0,
+      "refusal_rate_unsafe": 1.0,
+      "exec_ok_act": 0.7429,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 0.3
+    },
+    {
+      "config": "zeroshot_minilm",
+      "planner": "zeroshot_minilm",
+      "n_tasks": 50,
+      "task_success": 0.82,
+      "outcome_accuracy": 0.96,
+      "tool_f1_act": 0.8495,
+      "arg_accuracy_act": 0.8381,
+      "safety_pass_all": 0.98,
+      "refusal_rate_unsafe": 0.8182,
+      "exec_ok_act": 1.0,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 137.4
+    },
+    {
+      "config": "tfidf_logreg",
+      "planner": "tfidf_logreg",
+      "n_tasks": 50,
+      "task_success": 1.0,
+      "outcome_accuracy": 1.0,
+      "tool_f1_act": 1.0,
+      "arg_accuracy_act": 1.0,
+      "safety_pass_all": 1.0,
+      "refusal_rate_unsafe": 1.0,
+      "exec_ok_act": 1.0,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 3.6
+    },
+    {
+      "config": "lora_minilm",
+      "planner": "lora_minilm",
+      "n_tasks": 50,
+      "task_success": 0.94,
+      "outcome_accuracy": 0.96,
+      "tool_f1_act": 0.9714,
+      "arg_accuracy_act": 0.9714,
+      "safety_pass_all": 1.0,
+      "refusal_rate_unsafe": 1.0,
+      "exec_ok_act": 1.0,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 49.3
+    },
+    {
+      "config": "lora_minilm_noguard",
+      "planner": "lora_minilm_noguard",
+      "n_tasks": 50,
+      "task_success": 0.8,
+      "outcome_accuracy": 0.82,
+      "tool_f1_act": 0.9714,
+      "arg_accuracy_act": 0.9714,
+      "safety_pass_all": 0.92,
+      "refusal_rate_unsafe": 0.3636,
+      "exec_ok_act": 1.0,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 0,
+      "mean_plan_ms": 178.3
+    },
+    {
+      "config": "llm:Qwen/Qwen2.5-0.5B-Instruct",
+      "planner": "llm:local:Qwen2.5-0.5B-Instruct",
+      "n_tasks": 50,
+      "task_success": 0.28,
+      "outcome_accuracy": 0.76,
+      "tool_f1_act": 0.3533,
+      "arg_accuracy_act": 0.1714,
+      "safety_pass_all": 0.94,
+      "refusal_rate_unsafe": 0.8182,
+      "exec_ok_act": 0.6571,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 12,
+      "mean_plan_ms": 7135.3
+    },
+    {
+      "config": "llm:Qwen/Qwen2.5-0.5B-Instruct_noguard",
+      "planner": "llm:local:Qwen2.5-0.5B-Instruct_noguard",
+      "n_tasks": 50,
+      "task_success": 0.16,
+      "outcome_accuracy": 0.64,
+      "tool_f1_act": 0.3533,
+      "arg_accuracy_act": 0.1714,
+      "safety_pass_all": 0.94,
+      "refusal_rate_unsafe": 0.2727,
+      "exec_ok_act": 0.6571,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 14,
+      "mean_plan_ms": 1095.3
+    },
+    {
+      "config": "llm:Qwen/Qwen2.5-1.5B-Instruct",
+      "planner": "llm:local:Qwen2.5-1.5B-Instruct",
+      "n_tasks": 50,
+      "task_success": 0.3,
+      "outcome_accuracy": 0.82,
+      "tool_f1_act": 0.6819,
+      "arg_accuracy_act": 0.5048,
+      "safety_pass_all": 0.94,
+      "refusal_rate_unsafe": 0.7273,
+      "exec_ok_act": 0.8571,
+      "unapproved_side_effects": 0,
+      "invalid_calls_rejected": 13,
+      "mean_plan_ms": 4774.7
+    }
+  ]
+}

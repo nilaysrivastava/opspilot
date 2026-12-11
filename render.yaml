@@ -1,0 +1,25 @@
+# Render Blueprint for the OpsPilot API (free web service).
+# The demo uses the TF-IDF router (no PyTorch) to fit the free instance; SQLite lives on the
+# instance's ephemeral disk, so demo data resets when the service restarts or redeploys.
+services:
+  - type: web
+    name: opspilot-api
+    runtime: python
+    plan: free
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: uv run --no-sync uvicorn opspilot.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: OPSPILOT_PLANNER
+        value: tfidf_logreg
+      - key: OPSPILOT_DATABASE_URL
+        value: sqlite:////tmp/opspilot.db
+      - key: OPSPILOT_CORS
+        value: http://localhost:3000
+      - key: OPSPILOT_CORS_REGEX
+        value: https://opspilot[a-z0-9-]*\.vercel\.app
+      - key: OPSPILOT_RATE_LIMIT
+        value: "60"

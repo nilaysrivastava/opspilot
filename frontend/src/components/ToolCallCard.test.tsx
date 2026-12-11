@@ -25,8 +25,8 @@ describe("ToolCallCard", () => {
     expect(screen.getByText("T-1006")).toBeTruthy();
     fireEvent.click(screen.getByText("Approve"));
     fireEvent.click(screen.getByText("Reject"));
-    expect(onApprove).toHaveBeenCalledWith(7);
-    expect(onReject).toHaveBeenCalledWith(7);
+    expect(onApprove).toHaveBeenCalledWith(base);
+    expect(onReject).toHaveBeenCalledWith(base);
   });
 
   it("hides approval buttons for executed read-only calls", () => {
@@ -39,5 +39,12 @@ describe("ToolCallCard", () => {
     );
     expect(screen.queryByText("Approve")).toBeNull();
     expect(screen.queryByText("side effect")).toBeNull();
+  });
+});
+
+describe("ToolCallCard links", () => {
+  it("links ticket ids to the ticket page", () => {
+    render(<ToolCallCard action={base} />);
+    expect(screen.getByText("T-1006").closest("a")?.getAttribute("href")).toBe("/tickets/T-1006");
   });
 });

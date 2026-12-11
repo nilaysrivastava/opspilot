@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import os
+import time
+from collections import defaultdict, deque
 from contextlib import AsyncExitStack, asynccontextmanager
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from mcp import Client
 from opspilot_tools import export_json_schema
@@ -19,7 +21,7 @@ from .agent.routers import best_available_router, load_router
 from .agent.runner import execute_approved, execute_plan
 from .agent.transport import LocalTransport, McpTransport, ToolFailure, ToolTransport
 from .db import Action, Reply, Run, Task, Ticket, database_url, make_sessionmaker
-from .seed import seed
+from .seed import SEED_TICKETS, seed
 from .tools_impl import ToolExecutor
 
 
@@ -51,6 +53,29 @@ def _run_dict(db: Session, r: Run) -> dict[str, Any]:
             "created_at": r.created_at.isoformat(), "actions": [_action_dict(a) for a in acts]}
 
 
+def _ticket_dict(t: Ticket) -> dict[str, Any]:
+    return {"id": t.id, "customer": t.customer, "subject": t.subject, "body": t.body,
+            "status": t.status, "priority": t.priority, "category": t.category,
+            "created_at": t.created_at.isoformat()}
+
+
+class RateLimiter:
+    """Tiny in-memory sliding-window limiter for the public demo's write endpoints."""
+
+    def __init__(self, limit: int, window_s: float = 60.0):
+        self.limit, self.window = limit, window_s
+        self.hits: dict[str, deque[float]] = defaultdict(deque)
+
+    def check(self, key: str) -> None:
+        now = time.monotonic()
+        q = self.hits[key]
+        while q and now - q[0] > self.window:
+            q.popleft()
+        if len(q) >= self.limit:
+            raise HTTPException(429, "Too many requests - please wait a minute.")
+        q.append(now)
+
+
 def create_app(
     *, sm: sessionmaker[Session] | None = None, transport: ToolTransport | None = None,
     planner: Any | None = None,
@@ -80,11 +105,21 @@ def create_app(
     app.add_middleware(
         CORSMiddleware,
         allow_origins=os.environ.get("OPSPILOT_CORS", "http://localhost:3000").split(","),
+        allow_origin_regex=os.environ.get("OPSPILOT_CORS_REGEX") or None,
         allow_methods=["*"], allow_headers=["*"],
     )
 
     def db() -> Session:
         return state["sm"]()
+
+    limiter = RateLimiter(int(os.environ.get("OPSPILOT_RATE_LIMIT", "60")))
+
+    def limit(request: Request) -> None:
+        limiter.check(request.client.host if request.client else "unknown")
+
+    @app.get("/")
+    def root() -> dict[str, str]:
+        return {"service": "opspilot-api", "docs": "/docs", "health": "/api/health"}
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:
@@ -99,9 +134,52 @@ def create_app(
     @app.get("/api/tickets")
     def tickets() -> list[dict[str, Any]]:
         with db() as s:
-            return [{"id": t.id, "customer": t.customer, "subject": t.subject, "body": t.body,
-                     "status": t.status, "priority": t.priority, "category": t.category}
-                    for t in s.query(Ticket).order_by(Ticket.id).all()]
+            return [_ticket_dict(t) for t in s.query(Ticket).order_by(Ticket.id).all()]
+
+    @app.get("/api/tickets/{ticket_id}")
+    def ticket_detail(ticket_id: str) -> dict[str, Any]:
+        with db() as s:
+            t = s.get(Ticket, ticket_id)
+            if t is None:
+                raise HTTPException(404, "ticket not found")
+            run_ids = {a.run_id for a in s.query(Action).all()
+                       if (a.args or {}).get("ticket_id") == ticket_id}
+            runs = [_run_dict(s, r) for r in s.query(Run).order_by(Run.id.desc())
+                    if r.id in run_ids or ticket_id in r.instruction.upper()]
+            return {
+                "ticket": _ticket_dict(t), "runs": runs,
+                "tasks": [{"id": k.id, "title": k.title, "assignee": k.assignee}
+                          for k in s.query(Task).filter(Task.ticket_id == ticket_id)],
+                "replies": [{"id": r.id, "body": r.body, "created_at": r.created_at.isoformat()}
+                            for r in s.query(Reply).filter(Reply.ticket_id == ticket_id)],
+            }
+
+    @app.get("/api/stats")
+    def stats() -> dict[str, Any]:
+        with db() as s:
+            by_status: dict[str, int] = defaultdict(int)
+            for (st,) in s.query(Ticket.status):
+                by_status[st] += 1
+            return {
+                "tickets": dict(by_status),
+                "urgent_open": s.query(Ticket).filter(Ticket.priority == "urgent",
+                                                      Ticket.status == "open").count(),
+                "pending_approvals": s.query(Action).filter(
+                    Action.state == "pending_approval").count(),
+                "runs": s.query(Run).count(),
+                "tasks": s.query(Task).count(),
+                "replies": s.query(Reply).count(),
+            }
+
+    @app.post("/api/demo/reset")
+    def reset(request: Request) -> dict[str, Any]:
+        limit(request)
+        with db() as s:
+            for model in (Action, Run, Reply, Task, Ticket):
+                s.query(model).delete()
+            s.commit()
+        seed(state["sm"])
+        return {"ok": True, "tickets": len(SEED_TICKETS)}
 
     @app.get("/api/tasks")
     def tasks() -> list[dict[str, Any]]:
@@ -116,7 +194,8 @@ def create_app(
                     for r in s.query(Reply).order_by(Reply.id).all()]
 
     @app.post("/api/runs")
-    async def create_run(req: RunRequest) -> dict[str, Any]:
+    async def create_run(req: RunRequest, request: Request) -> dict[str, Any]:
+        limit(request)
         plan = state["planner"].plan(req.instruction)
         outcome = await execute_plan(plan, state["transport"])
         with db() as s:
@@ -157,7 +236,8 @@ def create_app(
             run.status = "failed" if "failed" in states else "completed"
 
     @app.post("/api/actions/{action_id}/approve")
-    async def approve(action_id: int) -> dict[str, Any]:
+    async def approve(action_id: int, request: Request) -> dict[str, Any]:
+        limit(request)
         with db() as s:
             a = s.get(Action, action_id)
             if a is None or a.state != "pending_approval":
@@ -172,7 +252,8 @@ def create_app(
             return _run_dict(s, s.get(Run, a.run_id))  # type: ignore[arg-type]
 
     @app.post("/api/actions/{action_id}/reject")
-    def reject(action_id: int) -> dict[str, Any]:
+    def reject(action_id: int, request: Request) -> dict[str, Any]:
+        limit(request)
         with db() as s:
             a = s.get(Action, action_id)
             if a is None or a.state != "pending_approval":
