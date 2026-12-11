@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowRight, Loader2 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { api, type Run } from "@/lib/api";
 import { errorMessage, useApp } from "@/lib/app-context";
 
@@ -16,16 +16,20 @@ const EXAMPLES = [
 export function Composer({ onRun, initial = "" }: { onRun: (run: Run) => void; initial?: string }) {
   const { toast, refresh, apiState } = useApp();
   const [text, setText] = useState(initial);
+  const input = useRef<HTMLTextAreaElement>(null);
+  const inFlight = useRef(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const ready = apiState === "online";
 
   async function submit(value: string) {
+    if (!ready || inFlight.current) return;
     const v = value.trim();
     if (v.length < 3) {
       setError("Write a few words, for example “Triage T-1006”.");
       return;
     }
+    inFlight.current = true;
     setBusy(true);
     setError("");
     try {
@@ -36,12 +40,13 @@ export function Composer({ onRun, initial = "" }: { onRun: (run: Run) => void; i
     } catch (e) {
       setError(errorMessage(e));
     } finally {
+      inFlight.current = false;
       setBusy(false);
     }
   }
 
   return (
-    <section aria-labelledby="ask-label">
+    <section className="command-panel" aria-labelledby="ask-label">
       <form
         className="composer"
         onSubmit={(e) => {
@@ -55,26 +60,28 @@ export function Composer({ onRun, initial = "" }: { onRun: (run: Run) => void; i
         <div className="composer-row">
           <textarea
             id="instruction"
+            ref={input}
             rows={1}
             value={text}
             maxLength={1000}
             aria-invalid={!!error}
-            aria-describedby="ask-error"
+            aria-describedby={error ? "ask-error ask-hint" : "ask-hint"}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
+              if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
                 void submit(text);
               }
             }}
             placeholder="Reply to T-1003 and apologise…"
           />
-          <button className="btn btn-solid" disabled={busy || !ready} aria-label="Run">
+          <button className="btn btn-solid" disabled={busy || !ready || text.trim().length < 3}>
             {busy ? <Loader2 size={18} className="spin" aria-hidden /> : <ArrowRight size={18} aria-hidden />}
-            <span>{busy ? "Planning" : "Run"}</span>
+            <span>{busy ? "Planning…" : "Run"}</span>
           </button>
         </div>
       </form>
+      {busy && <p className="sr-only" role="status">Planning your request.</p>}
       {error && (
         <p id="ask-error" className="field-error" role="alert">
           {error}
@@ -86,19 +93,19 @@ export function Composer({ onRun, initial = "" }: { onRun: (run: Run) => void; i
           <button
             key={ex}
             type="button"
-            disabled={busy || !ready}
+            disabled={busy}
             onClick={() => {
               setText(ex);
-              void submit(ex);
+              setError("");
+              input.current?.focus();
             }}
           >
-            {ex}
+            {ex === "Close all open tickets" ? "Try a blocked request" : ex}
           </button>
         ))}
       </div>
-      <p className="hint" style={{ marginTop: 14 }}>
-        <kbd>Enter</kbd> to run, <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line. Reading happens right away;
-        anything that changes data waits for you.
+      <p className="hint" id="ask-hint">
+        <kbd>Enter</kbd> to run · <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line
       </p>
     </section>
   );

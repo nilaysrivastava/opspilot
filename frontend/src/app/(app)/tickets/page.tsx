@@ -3,7 +3,7 @@
 import { ChevronRight, Search } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, type FormEvent } from "react";
 import { Empty, SkeletonRows } from "@/components/Empty";
 import { StatusBadge } from "@/components/StatusBadge";
 import { api } from "@/lib/api";
@@ -17,20 +17,25 @@ function TicketsView() {
   const params = useSearchParams();
   const status = params.get("status") ?? "all";
   const priority = params.get("priority");
-  const [q, setQ] = useState("");
-  const { data: tickets, error } = useData(api.tickets);
+  const q = params.get("q") ?? "";
+  const { data: tickets, error } = useData(() => api.tickets({
+    ...(status !== "all" ? { status } : {}),
+    ...(priority ? { priority } : {}),
+    ...(q ? { q } : {}),
+  }), [status, priority, q]);
 
-  const rows = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    return (tickets ?? []).filter(
-      (t) =>
-        (status === "all" || t.status === status) &&
-        (!priority || t.priority === priority) &&
-        (!needle || `${t.id} ${t.subject} ${t.customer}`.toLowerCase().includes(needle)),
-    );
-  }, [tickets, status, priority, q]);
+  const go = (key: string, value?: string) => {
+    const next = new URLSearchParams(params.toString());
+    if (value) next.set(key, value);
+    else next.delete(key);
+    router.replace(`/tickets?${next}`, { scroll: false });
+  };
 
-  const go = (s: string) => router.replace(s === "all" ? "/tickets" : `/tickets?status=${s}`);
+  const search = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const text = String(new FormData(event.currentTarget).get("q") ?? "").trim();
+    go("q", text || undefined);
+  };
 
   return (
     <>
@@ -43,30 +48,33 @@ function TicketsView() {
       <div className="filters">
         <div className="seg" role="group" aria-label="Filter by status">
           {STATUSES.map((s) => (
-            <button key={s} aria-pressed={status === s && !priority} onClick={() => go(s)}>
+            <button key={s} aria-pressed={status === s} onClick={() => go("status", s === "all" ? undefined : s)}>
               {s}
             </button>
           ))}
           {priority && (
-            <button aria-pressed onClick={() => go(status)}>
+            <button aria-label={`Remove ${priority} priority filter`} onClick={() => go("priority")}>
               {priority} ×
             </button>
           )}
         </div>
-        <label className="search">
-          <Search size={16} className="faint" aria-hidden />
-          <span className="sr-only">Search tickets</span>
-          <input placeholder="Search by id, subject or customer" value={q} onChange={(e) => setQ(e.target.value)} />
-        </label>
+        <form key={q} className="row" role="search" onSubmit={search}>
+          <label className="search">
+            <Search size={16} className="muted" aria-hidden />
+            <span className="sr-only">Search tickets</span>
+            <input name="q" placeholder="Search tickets" defaultValue={q} maxLength={300} />
+          </label>
+          <button className="btn btn-quiet" type="submit">Search</button>
+        </form>
       </div>
       {error && <div className="notice bad" style={{ marginTop: 20 }}>{error}</div>}
       {!tickets ? (
         <SkeletonRows rows={6} />
-      ) : rows.length === 0 ? (
+      ) : tickets.length === 0 ? (
         <Empty title="No tickets match">Try a different filter or search.</Empty>
       ) : (
         <ul className="list">
-          {rows.map((t) => (
+          {tickets.map((t) => (
             <li key={t.id}>
               <Link href={`/tickets/${t.id}`} className="list-row tickets-row">
                 <span className="mono small muted">{t.id}</span>

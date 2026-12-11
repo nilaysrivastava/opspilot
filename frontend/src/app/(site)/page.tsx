@@ -65,7 +65,7 @@ export default function Landing() {
                 <span className="step-num">02</span>
                 <h3>It reads and plans</h3>
                 <p>
-                  A small fine-tuned model works out what you mean. The read-only steps, like opening the ticket, run straight
+                  The demo uses a lightweight TF-IDF router to work out what you mean. Read-only steps, like opening a ticket, run straight
                   away through an MCP server.
                 </p>
                 <p className="snippet">

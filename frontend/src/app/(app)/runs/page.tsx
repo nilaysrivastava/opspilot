@@ -41,6 +41,9 @@ export default function Runs() {
                     <span className="row-sub" style={{ display: "block" }}>
                       {r.actions.length} step{r.actions.length === 1 ? "" : "s"}
                     </span>
+                    <span className="history-mobile row-sub">
+                      <StatusBadge value={r.status} /> <span>{timeAgo(r.created_at)}</span>
+                    </span>
                   </span>
                   <span className="hide-md small muted">{r.intent ? INTENT_LABEL[r.intent] ?? r.intent : "–"}</span>
                   <span className="hide-md">

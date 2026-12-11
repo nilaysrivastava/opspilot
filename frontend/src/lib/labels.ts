@@ -18,6 +18,7 @@ const STATE: Record<string, [string, string]> = {
   awaiting_approval: ["Needs your approval", "warn"],
   needs_clarification: ["Needs more detail", "warn"],
   rejected: ["Rejected", ""],
+  partially_applied: ["Partially applied", "warn"],
   skipped: ["Skipped", ""],
   refused: ["Declined", "bad"],
   failed: ["Failed", "bad"],

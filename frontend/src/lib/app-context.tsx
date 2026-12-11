@@ -11,7 +11,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { api, errorMessage, type Health, type Stats } from "./api";
+import { ApiError, api, errorMessage, type Health, type Stats } from "./api";
 
 type ApiState = "checking" | "online" | "waking" | "offline";
 type Toast = { id: number; tone: "ok" | "bad"; text: string };
@@ -51,20 +51,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [pendingConfirm, setPendingConfirm] = useState<ConfirmRequest | null>(null);
   const [attempt, setAttempt] = useState(0);
   const nextId = useRef(1);
+  const expired = useRef(false);
+  const openingSession = useRef<ReturnType<typeof api.session> | null>(null);
 
   // Connect (with patience for free-tier cold starts), then keep stats fresh.
   useEffect(() => {
     let alive = true;
     let tries = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
+    async function openSession(): Promise<Health> {
+      if (navigator.locks) return await navigator.locks.request("opspilot-demo-session", api.session);
+      return api.session();
+    }
     const tick = () => {
-      api
-        .health()
+      const session = openingSession.current ??= openSession().finally(() => {
+        openingSession.current = null;
+      });
+      session
         .then((h) => {
           if (!alive) return;
           setHealth(h);
           setApiState("online");
-          return api.stats().then((s) => alive && setStats(s));
         })
         .catch(() => {
           if (!alive) return;
@@ -83,16 +90,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (apiState !== "online") return;
     let alive = true;
-    api
-      .stats()
-      .then((s) => alive && setStats(s))
-      .catch(() => undefined);
-    const iv = setInterval(() => {
-      api
-        .stats()
-        .then((s) => alive && setStats(s))
-        .catch(() => undefined);
-    }, 15000);
+    let failures = 0;
+    const load = () => {
+      api.stats().then((s) => {
+        if (!alive) return;
+        failures = 0;
+        setStats(s);
+      }).catch((error: unknown) => {
+        if (!alive) return;
+        failures += 1;
+        if (error instanceof ApiError && error.status === 428) {
+          expired.current = true;
+          setStats(null);
+          setApiState("offline");
+        } else if (failures >= 2) {
+          setApiState("offline");
+        }
+      });
+    };
+    load();
+    const iv = setInterval(load, 15000);
     return () => {
       alive = false;
       clearInterval(iv);
@@ -121,6 +138,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       toast,
       confirm,
       retryConnection: () => {
+        if (expired.current) {
+          window.location.reload();
+          return;
+        }
         setApiState("checking");
         setAttempt((a) => a + 1);
       },

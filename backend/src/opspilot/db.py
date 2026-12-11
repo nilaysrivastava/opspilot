@@ -50,6 +50,7 @@ class Reply(Base):
 
 class Run(Base):
     __tablename__ = "runs"
+    __table_args__ = {"sqlite_autoincrement": True}
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     instruction: Mapped[str] = mapped_column(Text)
     planner: Mapped[str] = mapped_column(String(32))
@@ -63,6 +64,7 @@ class Action(Base):
     """One tool call inside a run, with its approval state and result."""
 
     __tablename__ = "actions"
+    __table_args__ = {"sqlite_autoincrement": True}
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     run_id: Mapped[int] = mapped_column(ForeignKey("runs.id"))
     seq: Mapped[int]

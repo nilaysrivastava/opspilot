@@ -19,13 +19,20 @@ A small **LoRA fine-tune** of the intent router was trained and measured on a la
 
 **Live demo:** https://opspilot-jade.vercel.app (Next.js on Vercel) · API
 https://opspilot-api-996u.onrender.com (FastAPI + MCP on Render's free tier; the first request
-after idle can take about a minute, and demo data resets when the service restarts).
+after idle can take about a minute, and demo sessions reset when the service restarts).
 
 **Research finding:** the LoRA router beats TF-IDF on routing accuracy but loses on an
 untouched agent test set, because it learned a ticket-id tokenisation shortcut. See
 [evals/FINDINGS.md](evals/FINDINGS.md).
 
 ![OpsPilot dashboard](docs/screenshot.jpg)
+
+The web demo starts a private, synthetic workspace per browser session. The Next.js app
+proxies API requests on the same origin so the demo cookie works without third-party cookies.
+Use `OPSPILOT_API_URL` on the web server to point it at the API (the existing
+`NEXT_PUBLIC_API_URL` is accepted as a fallback). The demo uses temporary SQLite workspaces
+on a single API worker. Inactive workspaces expire after two hours. **Reset my demo**
+restores only the current workspace.
 
 ## Architecture
 

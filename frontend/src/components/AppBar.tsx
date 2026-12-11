@@ -30,7 +30,7 @@ export function AppBar() {
   }, [open]);
 
   const dot = apiState === "online" ? "on" : apiState === "offline" ? "off" : "wait";
-  const dotLabel = apiState === "online" ? "Live" : apiState === "offline" ? "Offline" : "Connecting";
+  const dotLabel = apiState === "online" ? "Demo ready" : apiState === "offline" ? "Offline" : "Starting demo";
 
   return (
     <header className="appbar">
@@ -59,7 +59,7 @@ export function AppBar() {
         </nav>
         <div className="appbar-right">
           <span className={`api-dot ${dot}`} title="Connection to the demo API">
-            <span className="hide-sm">{dotLabel}</span>
+            <span>{dotLabel}</span>
           </span>
           <button
             className="btn btn-quiet icon-btn menu-btn"

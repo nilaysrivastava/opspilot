@@ -1,5 +1,3 @@
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
-
 export type ActionState =
   | "executed"
   | "pending_approval"
@@ -18,6 +16,13 @@ export interface Action {
   state: ActionState;
   result: Record<string, unknown> | null;
   error: string | null;
+  review?: {
+    subject: string;
+    customer: string;
+    status: string;
+    priority: string | null;
+    category: string | null;
+  } | null;
 }
 
 export interface Run {
@@ -88,7 +93,7 @@ export class ApiError extends Error {
 }
 
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(path, {
     ...init,
     headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
     cache: "no-store",
@@ -107,9 +112,10 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  health: () => req<Health>("/api/health"),
+  session: () => req<Health>("/api/demo/session", { method: "POST" }),
   stats: () => req<Stats>("/api/stats"),
-  tickets: () => req<Ticket[]>("/api/tickets"),
+  tickets: (filters: Record<string, string> = {}) =>
+    req<Ticket[]>(`/api/tickets?${new URLSearchParams(filters)}`),
   ticket: (id: string) => req<TicketDetail>(`/api/tickets/${encodeURIComponent(id)}`),
   tasks: () => req<Task[]>("/api/tasks"),
   replies: () => req<ReplyRec[]>("/api/replies"),

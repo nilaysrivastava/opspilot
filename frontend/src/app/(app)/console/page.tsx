@@ -2,9 +2,9 @@
 
 import { ArrowRight, RotateCcw } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Composer } from "@/components/Composer";
-import { Empty } from "@/components/Empty";
+import { Empty, SkeletonRows } from "@/components/Empty";
 import { RunCard } from "@/components/RunCard";
 import { ToolCallCard } from "@/components/ToolCallCard";
 import { api, type Run } from "@/lib/api";
@@ -13,100 +13,117 @@ import { useData } from "@/lib/use-data";
 import { useDecide } from "@/lib/use-decide";
 
 export default function Console() {
-  const { stats, confirm, toast, refresh } = useApp();
+  const { stats, apiState, confirm, toast, refresh } = useApp();
   const [run, setRun] = useState<Run | null>(null);
-  const { data: approvals } = useData(api.approvals);
-  const { data: runs } = useData(api.runs);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  const runId = run?.id;
+  useEffect(() => {
+    if (runId !== undefined) resultHeading.current?.focus();
+  }, [runId]);
+  const { data: approvals, error: queueError, setData: setApprovals } = useData(api.approvals);
+  const { data: runs, error: runsError, setData: setRuns } = useData(api.runs);
   const latest = run ?? runs?.[0] ?? null;
   const { busy, approve, reject } = useDecide((r) => {
     if (latest && r.id === latest.id) setRun(r);
   });
-  const queue = approvals ?? [];
+  const queue = (approvals ?? []).filter((action) => action.run_id !== latest?.id);
+  const [resetting, setResetting] = useState(false);
 
   async function resetDemo() {
     const ok = await confirm(
       "Start the demo over?",
-      "This clears every run, task and reply, and puts the 12 sample tickets back the way they were.",
+      "This clears your runs, tasks and replies, and restores the 12 sample tickets in this browser’s demo.",
       "Reset",
     );
     if (!ok) return;
+    setResetting(true);
     try {
       await api.reset();
       setRun(null);
+      setRuns([]);
+      setApprovals([]);
       toast("Demo reset");
       refresh();
     } catch (e) {
       toast(errorMessage(e), "bad");
+    } finally {
+      setResetting(false);
     }
   }
 
   return (
     <>
-      <div className="page-title">
+      <div className="page-title console-heading">
         <div>
           <h1>Console</h1>
-          <p>Ask for something. You&apos;ll see each step, and anything that changes data waits for you.</p>
+          <p>Search tickets, triage issues, or draft replies. You review each proposed change before it runs.</p>
         </div>
-        <button className="btn btn-quiet btn-sm" onClick={resetDemo}>
-          <RotateCcw size={15} aria-hidden /> Reset demo
-        </button>
       </div>
 
-      <Composer onRun={setRun} />
-
-      <div className="facts" aria-label="Queue at a glance">
-        <Link href="/tickets?status=open" className="fact">
-          <div className="n">{stats?.tickets?.open ?? "–"}</div>
-          <div className="l">open tickets</div>
-        </Link>
-        <Link href="/tickets?priority=urgent" className="fact">
-          <div className="n">{stats?.urgent_open ?? "–"}</div>
-          <div className="l">marked urgent</div>
-        </Link>
-        <Link href="/approvals" className="fact">
-          <div className="n" style={queue.length ? { color: "var(--accent)" } : undefined}>
-            {stats?.pending_approvals ?? "–"}
-          </div>
-          <div className="l">waiting for you</div>
-        </Link>
-        <Link href="/runs" className="fact">
-          <div className="n">{stats?.runs ?? "–"}</div>
-          <div className="l">requests so far</div>
-        </Link>
-      </div>
-
-      <div className="layout-2" style={{ marginTop: 56 }}>
-        <section aria-labelledby="latest-title">
-          <div className="block-title">
-            <h2 id="latest-title">Latest request</h2>
-            <Link href="/runs">All history</Link>
-          </div>
-          {latest ? (
-            <RunCard run={latest} busy={busy} onApprove={approve} onReject={reject} link />
-          ) : (
-            <Empty title="Nothing yet">Pick one of the examples above to see what it does.</Empty>
-          )}
-        </section>
-        <section aria-labelledby="queue-title">
-          <div className="block-title">
-            <h2 id="queue-title">Waiting for you {queue.length > 0 && <span className="accent">({queue.length})</span>}</h2>
-            <Link href="/approvals">Open queue</Link>
-          </div>
-          {queue.length === 0 ? (
-            <Empty title="All clear">Steps that would change data show up here before they run.</Empty>
-          ) : (
-            <div className="timeline" style={{ marginTop: 18 }}>
-              {queue.slice(0, 3).map((a) => (
-                <ToolCallCard key={a.id} action={a} busy={busy} onApprove={approve} onReject={reject} />
-              ))}
-              {queue.length > 3 && (
-                <Link href="/approvals" className="arrow-link small" style={{ padding: "8px 0" }}>
-                  {queue.length - 3} more <ArrowRight size={14} aria-hidden />
-                </Link>
-              )}
+      <div className="console-workspace">
+        <div className="console-main">
+          <Composer onRun={setRun} />
+          <section aria-labelledby="latest-title">
+            <div className="block-title">
+              <h2 id="latest-title" ref={resultHeading} tabIndex={-1}>Latest request</h2>
+              <Link href="/runs">Run history</Link>
             </div>
+            {runsError ? (
+              <p role="alert" className="notice bad">{runsError}</p>
+            ) : latest ? (
+              <RunCard run={latest} busy={busy} onApprove={approve} onReject={reject} link decisionFirst />
+            ) : !runs ? (
+              <SkeletonRows rows={2} />
+            ) : (
+              <Empty title="Your first request starts here">Choose an example or write your own, then select Run.</Empty>
+            )}
+          </section>
+        </div>
+
+        <aside className="console-sidebar" aria-label="Demo workspace">
+          <div className="block-title">
+            <h2>Sample queue</h2>
+          </div>
+          <div className="facts" aria-label="Queue at a glance">
+            <Link href="/tickets?status=open" className="fact">
+              <span className="n">{stats ? stats.tickets.open ?? 0 : "–"}</span>
+              <span className="l">Open tickets</span>
+            </Link>
+            <Link href="/tickets?status=open&priority=urgent" className="fact">
+              <span className="n">{stats?.urgent_open ?? "–"}</span>
+              <span className="l">Urgent open</span>
+            </Link>
+            <Link href="/approvals" className="fact">
+              <span className="n">{stats?.pending_approvals ?? "–"}</span>
+              <span className="l">To approve</span>
+            </Link>
+            <Link href="/runs" className="fact">
+              <span className="n">{stats?.runs ?? "–"}</span>
+              <span className="l">Requests</span>
+            </Link>
+          </div>
+          {(queue.length > 0 || queueError) && (
+            <section className="other-approvals" aria-labelledby="queue-title">
+              <div className="block-title">
+                <h2 id="queue-title">Other approvals</h2>
+                <Link href="/approvals">Open queue <ArrowRight size={14} aria-hidden /></Link>
+              </div>
+              {queueError && <p role="alert">{queueError}</p>}
+              <div className="approval-stack">
+                {queue.slice(0, 3).map((action) => (
+                  <ToolCallCard key={action.id} action={action} busy={busy} onApprove={approve} onReject={reject} />
+                ))}
+              </div>
+              {queue.length > 3 && <Link className="link" href="/approvals">View all approvals</Link>}
+            </section>
           )}
-        </section>
+          <div className="workspace-foot">
+            <p>Sample data for this browser session.</p>
+            <button className="btn btn-quiet" onClick={resetDemo} disabled={apiState !== "online" || resetting || busy}>
+              <RotateCcw size={15} aria-hidden /> {resetting ? "Resetting…" : "Reset my demo"}
+            </button>
+          </div>
+        </aside>
       </div>
     </>
   );

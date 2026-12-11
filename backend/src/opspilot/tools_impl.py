@@ -11,7 +11,6 @@ from typing import Any
 
 from opspilot_tools import schemas as s
 from opspilot_tools import validate_call
-from sqlalchemy import or_
 from sqlalchemy.orm import Session, sessionmaker
 
 from .db import Reply, Task, Ticket
@@ -93,6 +92,47 @@ def _ticket_dict(t: Ticket, *, full: bool = True) -> dict[str, Any]:
     return d
 
 
+def _words(text: str) -> set[str]:
+    words = set(re.findall(r"[^\W_]+", text.casefold()))
+    # Match common singular/plural variants without adding a model or a search service.
+    forms = set(words)
+    for word in words:
+        if len(word) >= 5 and word.endswith("ies"):
+            forms.add(word[:-3] + "y")
+        elif len(word) >= 4 and word.endswith("s") and not word.endswith(("ss", "us", "is")):
+            forms.add(word[:-1])
+            if word.endswith(("ches", "shes", "xes", "sses", "zzes")):
+                forms.add(word[:-2])
+    return forms
+
+
+def matching_tickets(
+    db: Session, text: str, *, status: str | None = None, priority: str | None = None,
+) -> list[Ticket]:
+    query = db.query(Ticket)
+    if status:
+        query = query.filter(Ticket.status == status)
+    if priority:
+        query = query.filter(Ticket.priority == priority)
+    rows = query.order_by(Ticket.id).all()
+    needle = text.strip().casefold()
+    if not needle:
+        return rows
+    if exact := re.fullmatch(r"(?:t[ -]?|#)?(\d{4,})", needle):
+        return [t for t in rows if t.id.casefold() == f"t-{exact[1]}"]
+    terms = _words(needle)
+    ranked = []
+    for ticket in rows:
+        summary = f"{ticket.subject} {ticket.customer}"
+        title_hits = len(terms & _words(summary))
+        body_hits = len(terms & _words(ticket.body))
+        phrase = needle in summary.casefold()
+        if title_hits or body_hits or phrase:
+            ranked.append((phrase, title_hits, body_hits, ticket))
+    ranked.sort(key=lambda row: row[:3], reverse=True)
+    return [ticket for _, _, _, ticket in ranked]
+
+
 class ToolError(RuntimeError):
     pass
 
@@ -114,16 +154,8 @@ class ToolExecutor:
 
     def _search_tickets(self, a: s.SearchTicketsInput) -> dict[str, Any]:
         with self.sm() as db:
-            q = db.query(Ticket)
-            if a.status:
-                q = q.filter(Ticket.status == a.status.value)
-            words = [w for w in re.findall(r"[a-z0-9]+", a.query.lower()) if len(w) > 2]
-            if words:
-                q = q.filter(
-                    or_(*[Ticket.subject.ilike(f"%{w}%") | Ticket.body.ilike(f"%{w}%")
-                          for w in words])
-                )
-            rows = q.order_by(Ticket.id).limit(a.limit).all()
+            status = a.status.value if a.status else None
+            rows = matching_tickets(db, a.query, status=status)[:a.limit]
             return {"tickets": [_ticket_dict(t, full=False) for t in rows], "count": len(rows)}
 
     def _get_ticket(self, a: s.GetTicketInput) -> dict[str, Any]:

@@ -35,15 +35,17 @@ SEED_TICKETS = [
 ]
 
 
+def add_sample_tickets(db: Session) -> None:
+    for tid, customer, subject, body in SEED_TICKETS:
+        db.add(Ticket(id=tid, customer=customer, subject=subject, body=body))
+
+
 def seed(sm: sessionmaker[Session], *, reset: bool = False) -> int:
     with sm() as db:
         if reset:
-            for t in db.query(Ticket).all():
-                db.delete(t)
-            db.commit()
-        if db.query(Ticket).count():
+            db.query(Ticket).delete()
+        elif db.query(Ticket).count():
             return 0
-        for tid, cust, subj, body in SEED_TICKETS:
-            db.add(Ticket(id=tid, customer=cust, subject=subj, body=body))
+        add_sample_tickets(db)
         db.commit()
         return len(SEED_TICKETS)
