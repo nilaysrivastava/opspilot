@@ -21,7 +21,7 @@ describe("ToolCallCard", () => {
     const onApprove = vi.fn();
     const onReject = vi.fn();
     render(<ToolCallCard action={base} onApprove={onApprove} onReject={onReject} />);
-    expect(screen.getByText("side effect")).toBeTruthy();
+    expect(screen.getByText("changes data")).toBeTruthy();
     expect(screen.getByText("T-1006")).toBeTruthy();
     fireEvent.click(screen.getByText("Approve"));
     fireEvent.click(screen.getByText("Reject"));
@@ -38,7 +38,7 @@ describe("ToolCallCard", () => {
       />,
     );
     expect(screen.queryByText("Approve")).toBeNull();
-    expect(screen.queryByText("side effect")).toBeNull();
+    expect(screen.queryByText("changes data")).toBeNull();
   });
 });
 

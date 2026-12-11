@@ -4,13 +4,13 @@ import { StatusBadge } from "./StatusBadge";
 
 afterEach(cleanup);
 
-it("uses readable labels and semantic tones", () => {
+it("uses plain-language labels and semantic tones", () => {
   render(<StatusBadge value="pending_approval" />);
-  const el = screen.getByText("needs approval");
-  expect(el.className).toContain("tone-warn");
+  expect(screen.getByText("Waiting for you").className).toContain("t-warn");
 });
 
-it("falls back for unknown values", () => {
+it("falls back to a readable label for unknown values", () => {
   render(<StatusBadge value="some_new_state" />);
-  expect(screen.getByText("some new state").className).toContain("tone-muted");
+  const el = screen.getByText("some new state");
+  expect(el.className).not.toContain("t-");
 });

@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowUpRight, Bot } from "lucide-react";
 import Link from "next/link";
 import { timeAgo, type Action, type Run } from "@/lib/api";
+import { INTENT_LABEL } from "@/lib/labels";
 import { StatusBadge } from "./StatusBadge";
 import { ToolCallCard } from "./ToolCallCard";
 
@@ -11,53 +11,40 @@ interface Props {
   busy?: boolean;
   onApprove?: (a: Action) => void;
   onReject?: (a: Action) => void;
-  compact?: boolean;
+  link?: boolean;
   headingLevel?: "h1" | "h2" | "h3";
 }
 
-const OUTCOME_HELP: Record<string, string> = {
-  refused: "The guardrail policy or planner declined this request. Nothing was run.",
-  needs_clarification: "The agent needs more detail, usually a ticket id such as T-1001.",
-  awaiting_approval: "Read-only steps ran. Steps that change data are waiting for your approval.",
-  completed: "All steps finished.",
-  failed: "A step failed, so later steps were skipped.",
+const EXPLAIN: Record<string, string> = {
+  refused: "Nothing was run. This request is outside what OpsPilot is allowed to do.",
+  needs_clarification: "Nothing was run. Say which ticket, for example T-1001.",
+  awaiting_approval: "The reading is done. The steps that change data are waiting for you.",
+  failed: "A step failed, so the steps after it were skipped.",
 };
 
-export function RunCard({ run, busy, onApprove, onReject, compact, headingLevel = "h2" }: Props) {
+/** A run: the request, what happened, and its steps on a timeline. */
+export function RunCard({ run, busy, onApprove, onReject, link, headingLevel = "h3" }: Props) {
   const H = headingLevel;
+  const title = link ? <Link href={`/runs/${run.id}`}>{run.instruction}</Link> : run.instruction;
   return (
-    <section className="card fade-in" aria-label={`Run ${run.id}`}>
-      <div className="card-head">
-        <div className="grow" style={{ minWidth: 0 }}>
-          <div className="row" style={{ gap: 8 }}>
-            <Bot size={16} className="subtle" aria-hidden />
-            <H style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{run.instruction}</H>
-          </div>
-          <p className="xs subtle mono" style={{ marginTop: 4 }}>
-            run #{run.id} · intent {run.intent ?? "-"} · {run.planner} · {timeAgo(run.created_at)}
-          </p>
-        </div>
+    <article className="run fade" aria-label={`Run ${run.id}`}>
+      <div className="run-head">
+        <H className="grow" style={headingLevel === "h1" ? { fontSize: "clamp(34px,4vw,48px)" } : undefined}>
+          “{title}”
+        </H>
         <StatusBadge value={run.status} />
-        {compact && (
-          <Link href={`/runs/${run.id}`} className="btn btn-ghost btn-sm icon-btn" aria-label={`Open run ${run.id}`}>
-            <ArrowUpRight size={16} />
-          </Link>
-        )}
       </div>
-      {(run.message || run.actions.length === 0) && (
-        <p className="small muted" style={{ padding: "12px 18px 0" }}>
-          {run.message || OUTCOME_HELP[run.status]}
-        </p>
-      )}
-      {run.actions.length > 0 ? (
+      <p className="run-meta">
+        #{run.id} · {run.intent ? INTENT_LABEL[run.intent] ?? run.intent : "no intent"} · {timeAgo(run.created_at)}
+      </p>
+      {(run.message || EXPLAIN[run.status]) && <p className="run-msg">{run.message || EXPLAIN[run.status]}</p>}
+      {run.actions.length > 0 && (
         <div className="timeline">
           {run.actions.map((a) => (
             <ToolCallCard key={a.id} action={a} busy={busy} onApprove={onApprove} onReject={onReject} />
           ))}
         </div>
-      ) : (
-        <div style={{ height: 14 }} />
       )}
-    </section>
+    </article>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, XCircle } from "lucide-react";
+import { Check, X } from "lucide-react";
 import {
   createContext,
   useCallback,
@@ -139,7 +139,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       <div className="toasts" role="status" aria-live="polite">
         {toasts.map((t) => (
           <div key={t.id} className={`toast ${t.tone}`}>
-            {t.tone === "ok" ? <CheckCircle2 size={18} aria-hidden /> : <XCircle size={18} aria-hidden />}
+            {t.tone === "ok" ? <Check size={16} aria-hidden /> : <X size={16} aria-hidden />}
             <span>{t.text}</span>
           </div>
         ))}
@@ -147,7 +147,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       {pendingConfirm && (
         <div className="dialog-backdrop" onClick={() => close(false)}>
           <div
-            className="card dialog"
+            className="dialog"
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="confirm-title"
@@ -155,12 +155,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
             onKeyDown={(e) => e.key === "Escape" && close(false)}
           >
             <h2 id="confirm-title">{pendingConfirm.title}</h2>
-            <p className="muted small">{pendingConfirm.body}</p>
+            <p>{pendingConfirm.body}</p>
             <div className="dialog-actions">
-              <button className="btn btn-ghost" onClick={() => close(false)}>
+              <button className="btn btn-quiet" onClick={() => close(false)}>
                 Cancel
               </button>
-              <button className="btn btn-primary" autoFocus onClick={() => close(true)}>
+              <button className="btn btn-solid" autoFocus onClick={() => close(true)}>
                 {pendingConfirm.confirmLabel}
               </button>
             </div>

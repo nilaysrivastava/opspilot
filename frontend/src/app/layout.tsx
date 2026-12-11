@@ -1,28 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, JetBrains_Mono } from "next/font/google";
-import { AppShell } from "@/components/AppShell";
-import { AppProvider } from "@/lib/app-context";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-const sans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-mono" });
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif" });
 
 export const metadata: Metadata = {
-  title: { default: "OpsPilot - human-in-the-loop AI support automation", template: "%s · OpsPilot" },
+  title: { default: "OpsPilot - an agent for support tickets that asks before it acts", template: "%s · OpsPilot" },
   description:
-    "Describe a support task in plain language; an agent plans MCP tool calls and waits for your approval before changing anything.",
+    "Describe a support task in plain words. OpsPilot plans the steps, does the reading, and waits for your approval before it changes anything.",
 };
 
-export const viewport: Viewport = { themeColor: "#0b1120", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f6f4ef", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body>
-        <AppProvider>
-          <AppShell>{children}</AppShell>
-        </AppProvider>
-      </body>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

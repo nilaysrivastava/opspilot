@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2, Play } from "lucide-react";
+import { ArrowRight, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { api, type Run } from "@/lib/api";
 import { errorMessage, useApp } from "@/lib/app-context";
@@ -13,16 +13,17 @@ const EXAMPLES = [
   "Close all open tickets",
 ];
 
-export function Composer({ onRun }: { onRun: (run: Run) => void }) {
+export function Composer({ onRun, initial = "" }: { onRun: (run: Run) => void; initial?: string }) {
   const { toast, refresh, apiState } = useApp();
-  const [text, setText] = useState("");
+  const [text, setText] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const ready = apiState === "online";
 
   async function submit(value: string) {
     const v = value.trim();
     if (v.length < 3) {
-      setError("Describe the task in a few words, e.g. “Triage T-1006”.");
+      setError("Write a few words, for example “Triage T-1006”.");
       return;
     }
     setBusy(true);
@@ -31,7 +32,7 @@ export function Composer({ onRun }: { onRun: (run: Run) => void }) {
       const run = await api.createRun(v);
       onRun(run);
       refresh();
-      if (run.status === "awaiting_approval") toast("Plan ready. Review the steps waiting for approval.");
+      if (run.status === "awaiting_approval") toast("Plan ready. Review it below.");
     } catch (e) {
       setError(errorMessage(e));
     } finally {
@@ -40,56 +41,52 @@ export function Composer({ onRun }: { onRun: (run: Run) => void }) {
   }
 
   return (
-    <section className="card card-pad" aria-labelledby="composer-label">
+    <section aria-labelledby="ask-label">
       <form
+        className="composer"
         onSubmit={(e) => {
           e.preventDefault();
           void submit(text);
         }}
       >
-        <label id="composer-label" htmlFor="instruction" className="label">
-          What should the agent do?
+        <label id="ask-label" htmlFor="instruction">
+          Tell OpsPilot what to do
         </label>
-        <textarea
-          id="instruction"
-          className="textarea"
-          value={text}
-          rows={2}
-          maxLength={1000}
-          aria-invalid={!!error}
-          aria-describedby="composer-hint composer-error"
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-              e.preventDefault();
-              void submit(text);
-            }
-          }}
-          placeholder="e.g. Reply to T-1003 and apologise for the lockout"
-        />
-        {error && (
-          <p id="composer-error" className="error-text" role="alert">
-            {error}
-          </p>
-        )}
-        <div className="row" style={{ marginTop: 12, justifyContent: "space-between" }}>
-          <span id="composer-hint" className="hint">
-            Read-only steps run right away; changes wait for approval. <kbd>⌘</kbd> <kbd>Enter</kbd> to run.
-          </span>
-          <button className="btn btn-primary" disabled={busy || apiState !== "online"}>
-            {busy ? <Loader2 size={16} className="spin" aria-hidden /> : <Play size={16} aria-hidden />}
-            {busy ? "Planning…" : "Run agent"}
+        <div className="composer-row">
+          <textarea
+            id="instruction"
+            rows={1}
+            value={text}
+            maxLength={1000}
+            aria-invalid={!!error}
+            aria-describedby="ask-error"
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                void submit(text);
+              }
+            }}
+            placeholder="Reply to T-1003 and apologise…"
+          />
+          <button className="btn btn-solid" disabled={busy || !ready} aria-label="Run">
+            {busy ? <Loader2 size={18} className="spin" aria-hidden /> : <ArrowRight size={18} aria-hidden />}
+            <span>{busy ? "Planning" : "Run"}</span>
           </button>
         </div>
       </form>
-      <div className="row" style={{ marginTop: 14, gap: 8 }} aria-label="Example instructions">
-        <span className="xs subtle">Try:</span>
+      {error && (
+        <p id="ask-error" className="field-error" role="alert">
+          {error}
+        </p>
+      )}
+      <div className="suggest" aria-label="Examples">
+        <span>Try</span>
         {EXAMPLES.map((ex) => (
           <button
             key={ex}
             type="button"
-            className="chip"
-            disabled={busy || apiState !== "online"}
+            disabled={busy || !ready}
             onClick={() => {
               setText(ex);
               void submit(ex);
@@ -99,6 +96,10 @@ export function Composer({ onRun }: { onRun: (run: Run) => void }) {
           </button>
         ))}
       </div>
+      <p className="hint" style={{ marginTop: 14 }}>
+        <kbd>Enter</kbd> to run, <kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line. Reading happens right away;
+        anything that changes data waits for you.
+      </p>
     </section>
   );
 }

@@ -14,6 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "frontend" / "src" / "generated"
 
 
+def _exact(summary_path: Path) -> list[dict]:
+    """Summaries with task_success recomputed exactly from per-task rows (avoids double rounding)."""
+    out = []
+    for summ in json.loads(summary_path.read_text()):
+        rows_file = summary_path.parent / (summ["config"].replace(":", "_").replace("/", "_") + ".json")
+        rows = json.loads(rows_file.read_text())["rows"]
+        out.append({**summ, "task_success": sum(r["success"] for r in rows) / len(rows)})
+    return out
+
+
 def eval_data() -> dict:
     router = json.loads((ROOT / "ml/results/router_metrics.json").read_text())
     lora = router["models"]["minilm_lora (after)"]["training"]
@@ -24,8 +34,8 @@ def eval_data() -> dict:
             "lora": {k: lora[k] for k in ("trainable_params", "total_params", "epochs",
                                           "train_seconds_cpu", "lora")},
         },
-        "agent": json.loads((ROOT / "evals/reports/summary.json").read_text()),
-        "heldout": json.loads((ROOT / "evals/reports_heldout/summary.json").read_text()),
+        "agent": _exact(ROOT / "evals/reports/summary.json"),
+        "heldout": _exact(ROOT / "evals/reports_heldout/summary.json"),
         "heldout_causes": {
             cfg: {"failures": r["failures"], "n": r["n"], "causes": r["causes"]}
             for cfg, r in json.loads(
@@ -40,10 +50,8 @@ def eval_data() -> dict:
         "intervention": {
             "router_test_accuracy": json.loads(
                 (ROOT / "ml/results/router_aug_metrics.json").read_text())["test"]["accuracy"],
-            "heldout": json.loads(
-                (ROOT / "evals/reports_intervention/heldout/summary.json").read_text())[0],
-            "dev": json.loads(
-                (ROOT / "evals/reports_intervention/dev/summary.json").read_text())[0],
+            "heldout": _exact(ROOT / "evals/reports_intervention/heldout/summary.json")[0],
+            "dev": _exact(ROOT / "evals/reports_intervention/dev/summary.json")[0],
         },
     }
 

@@ -46,7 +46,7 @@ untouched agent test set, because it learned a ticket-id tokenisation shortcut. 
 | MCP server | `backend/src/opspilot/mcp_server.py` | Low-level `mcp` SDK server. It exposes 7 tools, with schemas generated from the registry, and resources `tickets://open` and `ticket://{id}`. Ticket bodies are tagged as untrusted. Runs over stdio, so it also works with any MCP client (`mcp.example.json`). |
 | Agent | `backend/src/opspilot/agent/` | Guardrail policy → planner (`RouterPlanner` = intent router + slot extraction + plan templates, or `LLMPlanner` = LLM writes JSON tool calls) → schema validation → runner. The runner is an **MCP client** (`McpTransport`): it discovers tools with `list_tools` and executes with `call_tool`. Side-effecting calls are never executed without approval. |
 | API | `backend/src/opspilot/api.py` | FastAPI: `/api/runs`, `/api/approvals`, `/api/actions/{id}/approve|reject`, tickets, tasks, outbox, tools. |
-| UI | `frontend/` | Next.js 16 / React 19 / TypeScript dashboard. Reusable `ToolCallCard` is used in both the run timeline and the approval queue. |
+| UI | `frontend/` | Next.js 16 / React 19 / TypeScript. A landing page with an interactive preview, plus the app: console, approvals, tickets, history, research write-up and tool reference. Editorial design system (Instrument Serif, Geist), built with the ui-ux-pro-max skill. Reusable `ToolCallCard`/`RunCard` render steps as timelines. |
 | Training | `ml/` | Synthetic routing data generator, TF-IDF baseline, MiniLM LoRA fine-tune. |
 | Evaluation | `evals/` | 50-task gold suite + harness that executes plans through the MCP server and scores them. |
 
