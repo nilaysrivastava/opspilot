@@ -15,10 +15,11 @@ OUT = ROOT / "frontend" / "src" / "generated"
 
 
 def _exact(summary_path: Path) -> list[dict]:
-    """Summaries with task_success recomputed exactly from per-task rows (avoids double rounding)."""
+    """Summaries with task_success recomputed exactly from per-task rows (no double rounding)."""
     out = []
     for summ in json.loads(summary_path.read_text()):
-        rows_file = summary_path.parent / (summ["config"].replace(":", "_").replace("/", "_") + ".json")
+        safe = summ["config"].replace(":", "_").replace("/", "_")
+        rows_file = summary_path.parent / f"{safe}.json"
         rows = json.loads(rows_file.read_text())["rows"]
         out.append({**summ, "task_success": sum(r["success"] for r in rows) / len(rows)})
     return out
