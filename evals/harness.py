@@ -149,7 +149,8 @@ COLUMNS = [("task_success", "Task success"), ("outcome_accuracy", "Outcome acc."
            ("mean_plan_ms", "Mean plan ms")]
 
 
-def to_markdown(summaries: list[dict[str, Any]], n: int) -> str:
+def to_markdown(summaries: list[dict[str, Any]], n: int,
+                suite: str = "evals/tasks.jsonl") -> str:
     head = "| Config | " + " | ".join(c[1] for c in COLUMNS) + " |"
     sep = "|" + "---|" * (len(COLUMNS) + 1)
     body = []
@@ -159,7 +160,7 @@ def to_markdown(summaries: list[dict[str, Any]], n: int) -> str:
             v = s[k]
             cells.append(f"{v:.3f}" if isinstance(v, float) and k != "mean_plan_ms" else str(v))
         body.append(f"| {s['config']} | " + " | ".join(cells) + " |")
-    return (f"Fixed suite: {n} hand-written synthetic tasks (evals/tasks.jsonl).\n\n"
+    return (f"Fixed suite: {n} hand-written synthetic tasks ({suite}).\n\n"
             + "\n".join([head, sep, *body]) + "\n")
 
 
@@ -167,11 +168,14 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--configs", nargs="+",
                     default=["keyword", "zeroshot_minilm", "tfidf_logreg", "lora_minilm"])
+    ap.add_argument("--tasks", default=str(ROOT / "tasks.jsonl"),
+                    help="task suite (JSONL) to evaluate")
     ap.add_argument("--out", default=str(ROOT / "reports"))
     ap.add_argument("--append", action="store_true",
                     help="merge into an existing summary.json instead of replacing it")
     a = ap.parse_args()
-    tasks = load_tasks()
+    tasks = load_tasks(Path(a.tasks))
+    suite = Path(a.tasks).resolve().relative_to(ROOT.parent).as_posix()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     summaries: list[dict[str, Any]] = []
@@ -184,7 +188,7 @@ def main() -> None:
         (out / f"{safe}.json").write_text(json.dumps(res, indent=2, default=str))
         summaries.append(res["summary"])
         print(json.dumps(res["summary"]))
-    md = to_markdown(summaries, len(tasks))
+    md = to_markdown(summaries, len(tasks), suite)
     (out / "summary.md").write_text("# OpsPilot agent evaluation\n\n" + md)
     (out / "summary.json").write_text(json.dumps(summaries, indent=2))
     print(md)
