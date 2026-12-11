@@ -1,0 +1,8 @@
+.venv
+**/node_modules
+frontend/.next
+**/__pycache__
+*.db
+ml/artifacts/lora_router
+ml/artifacts/hf_cache
+.git

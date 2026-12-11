@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "opspilot": {
+      "command": "uv",
+      "args": ["--directory", "/path/to/opspilot", "run", "python", "-m", "opspilot.mcp_server"],
+      "env": { "OPSPILOT_DATABASE_URL": "sqlite:////path/to/opspilot/opspilot.db" }
+    }
+  }
+}

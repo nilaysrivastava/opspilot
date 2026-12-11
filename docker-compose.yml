@@ -1,0 +1,19 @@
+# Docker images use the TF-IDF router (no torch) so they stay small. Not built in CI.
+services:
+  api:
+    build: { context: ., dockerfile: docker/api.Dockerfile }
+    ports: ["8000:8000"]
+    volumes: ["opspilot-data:/data"]
+    environment:
+      OPSPILOT_PLANNER: tfidf_logreg
+      # Optional free-tier LLM drafting/planning (OpenAI-compatible, e.g. Groq):
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+      args: { NEXT_PUBLIC_API_URL: "http://localhost:8000" }
+    ports: ["3000:3000"]
+    depends_on: [api]
+volumes:
+  opspilot-data:

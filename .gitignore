@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.db
+# LoRA adapter (~1 MB) is committed so the app works without retraining
+ml/artifacts/hf_cache/
+node_modules/
+frontend/.next/
+frontend/out/
+.env
+frontend/tsconfig.tsbuildinfo
+frontend/AGENTS.md
+frontend/CLAUDE.md

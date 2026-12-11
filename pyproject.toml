@@ -1,0 +1,60 @@
+[project]
+name = "opspilot"
+version = "0.1.0"
+description = "OpsPilot: human-in-the-loop LLM agent for support-ticket automation, with an MCP server, evaluation harness and a LoRA-fine-tuned intent router."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "opspilot-tools",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "sqlalchemy>=2.0",
+  "pydantic>=2.7",
+  "mcp>=1.9",
+  "httpx>=0.27",
+  "scikit-learn>=1.5",
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+ml = ["torch>=2.3", "transformers>=4.44", "peft>=0.12", "accelerate>=0.33"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11"]
+
+[tool.uv.sources]
+opspilot-tools = { workspace = true }
+
+[tool.uv.workspace]
+members = ["packages/opspilot_tools"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["backend/src/opspilot"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["ml: needs torch/transformers and trained artifacts"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["SIM905"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+files = ["backend/src/opspilot", "packages/opspilot_tools/src/opspilot_tools"]
+explicit_package_bases = true
+mypy_path = ["backend/src", "packages/opspilot_tools/src"]
+
+[[tool.mypy.overrides]]
+module = ["torch", "torch.*", "transformers", "transformers.*", "peft", "peft.*", "sklearn.*"]
+follow_imports = "skip"

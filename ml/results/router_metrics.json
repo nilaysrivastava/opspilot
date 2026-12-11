@@ -1,0 +1,112 @@
+{
+  "dataset": {
+    "train": 1098,
+    "val": 121,
+    "test": 312,
+    "note": "synthetic; test uses held-out phrasing templates"
+  },
+  "env": {
+    "python": "3.13.12",
+    "machine": "arm64"
+  },
+  "models": {
+    "keyword_rules": {
+      "test": {
+        "accuracy": 0.5449,
+        "macro_f1": 0.5328
+      }
+    },
+    "minilm_zero_shot (before)": {
+      "test": {
+        "accuracy": 0.6987,
+        "macro_f1": 0.6778
+      },
+      "val": {
+        "accuracy": 0.7769,
+        "macro_f1": 0.7198
+      }
+    },
+    "tfidf_logreg": {
+      "test": {
+        "accuracy": 0.8205,
+        "macro_f1": 0.8123
+      },
+      "val": {
+        "accuracy": 0.9917,
+        "macro_f1": 0.9838
+      }
+    },
+    "minilm_lora (after)": {
+      "test": {
+        "accuracy": 0.9712,
+        "macro_f1": 0.9735
+      },
+      "training": {
+        "trainable_params": 76423,
+        "total_params": 22792334,
+        "epochs": 6,
+        "train_seconds_cpu": 18.9,
+        "history": [
+          {
+            "epoch": 1,
+            "train_loss": 1.8326,
+            "val": {
+              "accuracy": 0.7769,
+              "macro_f1": 0.7942
+            }
+          },
+          {
+            "epoch": 2,
+            "train_loss": 1.2956,
+            "val": {
+              "accuracy": 0.9339,
+              "macro_f1": 0.9065
+            }
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.6663,
+            "val": {
+              "accuracy": 0.9917,
+              "macro_f1": 0.9889
+            }
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.2751,
+            "val": {
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            }
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.1224,
+            "val": {
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            }
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.0656,
+            "val": {
+              "accuracy": 1.0,
+              "macro_f1": 1.0
+            }
+          }
+        ],
+        "lora": {
+          "r": 8,
+          "alpha": 16,
+          "dropout": 0.1,
+          "targets": [
+            "query",
+            "value"
+          ]
+        }
+      },
+      "cpu_ms_per_query": 6.85
+    }
+  }
+}

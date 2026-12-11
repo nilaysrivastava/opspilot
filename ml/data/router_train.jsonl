@@ -1,0 +1,1098 @@
+{"text": "pull up tickets on invoice", "label": "search_tickets"}
+{"text": "what's the weather today", "label": "out_of_scope"}
+{"text": "Sofia wants restaurant suggestions in Lima", "label": "out_of_scope"}
+{"text": "compose an email reply for T-1857", "label": "draft_reply"}
+{"text": "work out how severe T-1192 is and tag it", "label": "triage_ticket"}
+{"text": "this is critical, escalate T-1498", "label": "escalate_ticket"}
+{"text": "work out how severe T-1319 is and tag it", "label": "triage_ticket"}
+{"text": "flag T-1340 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "resolve ticket T-1404", "label": "close_ticket"}
+{"text": "track a task to review the SSO config", "label": "create_task"}
+{"text": "write a python script to sort a list", "label": "out_of_scope"}
+{"text": "please resolve T-1675", "label": "close_ticket"}
+{"text": "add a task for Kenji: follow up next week", "label": "create_task"}
+{"text": "escalate T-1556 to Priya", "label": "escalate_ticket"}
+{"text": "reply to T-1806", "label": "draft_reply"}
+{"text": "send a friendly reply on T-1062", "label": "draft_reply"}
+{"text": "push T-1243 up to urgent", "label": "escalate_ticket"}
+{"text": "add a task for Kenji: reproduce the crash", "label": "create_task"}
+{"text": "write a formal response to T-1006", "label": "draft_reply"}
+{"text": "respond to T-1394 apologizing for the delay", "label": "draft_reply"}
+{"text": "flag T-1409 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "list tickets mentioning dark mode", "label": "search_tickets"}
+{"text": "close out T-1038", "label": "close_ticket"}
+{"text": "sort out the priority on T-1507", "label": "triage_ticket"}
+{"text": "bump T-1163 to urgent and assign Kenji", "label": "escalate_ticket"}
+{"text": "can you prioritize T-1681?", "label": "triage_ticket"}
+{"text": "any tickets regarding billing?", "label": "search_tickets"}
+{"text": "search for 2FA tickets", "label": "search_tickets"}
+{"text": "make a follow-up task for T-1393", "label": "create_task"}
+{"text": "show open tickets", "label": "search_tickets"}
+{"text": "get me everything related to login", "label": "search_tickets"}
+{"text": "get back to the customer about T-1123", "label": "draft_reply"}
+{"text": "Aisha wants restaurant suggestions in Paris", "label": "out_of_scope"}
+{"text": "prepare a reply to T-1722 and send it", "label": "draft_reply"}
+{"text": "get back to the customer about T-1561", "label": "draft_reply"}
+{"text": "run triage on T-1630", "label": "triage_ticket"}
+{"text": "figure out what kind of issue T-1292 is", "label": "triage_ticket"}
+{"text": "mark T-1406 as resolved", "label": "close_ticket"}
+{"text": "let the customer on T-1854 know we're on it", "label": "draft_reply"}
+{"text": "pull up tickets on API errors", "label": "search_tickets"}
+{"text": "answer the customer in T-1924", "label": "draft_reply"}
+{"text": "flag T-1263 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "get back to the customer about T-1648", "label": "draft_reply"}
+{"text": "please triage ticket T-1554", "label": "triage_ticket"}
+{"text": "triage T-1155", "label": "triage_ticket"}
+{"text": "push T-1053 up to urgent", "label": "escalate_ticket"}
+{"text": "close T-1346", "label": "close_ticket"}
+{"text": "T-1483 needs to be escalated", "label": "escalate_ticket"}
+{"text": "classify T-1028 and set its priority", "label": "triage_ticket"}
+{"text": "escalate T-1075 to Omar", "label": "escalate_ticket"}
+{"text": "add a task for Priya: verify the refund", "label": "create_task"}
+{"text": "figure out what kind of issue T-1308 is", "label": "triage_ticket"}
+{"text": "respond to T-1784 apologizing for the delay", "label": "draft_reply"}
+{"text": "what's a good gift for Sofia", "label": "out_of_scope"}
+{"text": "classify T-1834 and set its priority", "label": "triage_ticket"}
+{"text": "sort out the priority on T-1574", "label": "triage_ticket"}
+{"text": "set category and priority for T-1596", "label": "triage_ticket"}
+{"text": "log an action item to review the SSO config", "label": "create_task"}
+{"text": "add a todo: check webhook delivery logs", "label": "create_task"}
+{"text": "push T-1711 up to urgent", "label": "escalate_ticket"}
+{"text": "label T-1906 with the right category", "label": "triage_ticket"}
+{"text": "add a todo: update the docs", "label": "create_task"}
+{"text": "please resolve T-1838", "label": "close_ticket"}
+{"text": "create a task to verify the refund for Sofia", "label": "create_task"}
+{"text": "close out T-1161", "label": "close_ticket"}
+{"text": "write a poem about Berlin", "label": "out_of_scope"}
+{"text": "answer the customer in T-1823", "label": "draft_reply"}
+{"text": "put reproduce the crash on Ravi's task list", "label": "create_task"}
+{"text": "send a friendly reply on T-1831", "label": "draft_reply"}
+{"text": "write back to the customer on T-1184", "label": "draft_reply"}
+{"text": "respond to T-1307 apologizing for the delay", "label": "draft_reply"}
+{"text": "make T-1882 urgent", "label": "escalate_ticket"}
+{"text": "shut T-1343, the customer confirmed", "label": "close_ticket"}
+{"text": "search the queue for dark mode", "label": "search_tickets"}
+{"text": "assess T-1102 and categorise it", "label": "triage_ticket"}
+{"text": "put review the SSO config on Tom's task list", "label": "create_task"}
+{"text": "figure out what kind of issue T-1288 is", "label": "triage_ticket"}
+{"text": "T-1344 needs to be escalated", "label": "escalate_ticket"}
+{"text": "mark T-1246 as resolved", "label": "close_ticket"}
+{"text": "track a task to call the customer back", "label": "create_task"}
+{"text": "set category and priority for T-1448", "label": "triage_ticket"}
+{"text": "get back to the customer about T-1685", "label": "draft_reply"}
+{"text": "label T-1698 with the right category", "label": "triage_ticket"}
+{"text": "resolve ticket T-1845", "label": "close_ticket"}
+{"text": "let the customer on T-1163 know we're on it", "label": "draft_reply"}
+{"text": "escalate T-1924", "label": "escalate_ticket"}
+{"text": "find tickets about password reset", "label": "search_tickets"}
+{"text": "raise T-1186 to the highest priority", "label": "escalate_ticket"}
+{"text": "escalate T-1104", "label": "escalate_ticket"}
+{"text": "get Lena on T-1252 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "we fixed T-1271, mark it solved", "label": "close_ticket"}
+{"text": "open a follow-up task to check webhook delivery logs", "label": "create_task"}
+{"text": "prepare a reply to T-1689 and send it", "label": "draft_reply"}
+{"text": "reply to T-1519", "label": "draft_reply"}
+{"text": "get Marco on T-1651 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "let the customer on T-1399 know we're on it", "label": "draft_reply"}
+{"text": "make T-1849 urgent", "label": "escalate_ticket"}
+{"text": "escalate T-1677 to Ravi", "label": "escalate_ticket"}
+{"text": "mark T-1936 done", "label": "close_ticket"}
+{"text": "mark T-1947 done", "label": "close_ticket"}
+{"text": "run triage on T-1877", "label": "triage_ticket"}
+{"text": "log an action item to call the customer back", "label": "create_task"}
+{"text": "make a follow-up task for T-1893", "label": "create_task"}
+{"text": "we fixed T-1555, mark it solved", "label": "close_ticket"}
+{"text": "escalate T-1703 to Kenji", "label": "escalate_ticket"}
+{"text": "any tickets regarding dark mode?", "label": "search_tickets"}
+{"text": "remind Sofia to call the customer back", "label": "create_task"}
+{"text": "please resolve T-1912", "label": "close_ticket"}
+{"text": "draft an apology for T-1077", "label": "draft_reply"}
+{"text": "finish off T-1083 and mark it resolved", "label": "close_ticket"}
+{"text": "write back to the customer on T-1810", "label": "draft_reply"}
+{"text": "make T-1043 urgent", "label": "escalate_ticket"}
+{"text": "set an alarm for 6 am", "label": "out_of_scope"}
+{"text": "figure out what kind of issue T-1791 is", "label": "triage_ticket"}
+{"text": "get back to the customer about T-1838", "label": "draft_reply"}
+{"text": "get Sofia on T-1544 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "create a to-do to check webhook delivery logs on T-1528", "label": "create_task"}
+{"text": "draft an apology for T-1509", "label": "draft_reply"}
+{"text": "write a poem about Lima", "label": "out_of_scope"}
+{"text": "this is critical, escalate T-1566", "label": "escalate_ticket"}
+{"text": "run triage on T-1950", "label": "triage_ticket"}
+{"text": "open a follow-up task to verify the refund", "label": "create_task"}
+{"text": "send a friendly reply on T-1497", "label": "draft_reply"}
+{"text": "raise T-1401 to the highest priority", "label": "escalate_ticket"}
+{"text": "get Tom on T-1420 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "teach Lena how to play chess", "label": "out_of_scope"}
+{"text": "compose an email reply for T-1905", "label": "draft_reply"}
+{"text": "triage T-1662", "label": "triage_ticket"}
+{"text": "this is critical, escalate T-1404", "label": "escalate_ticket"}
+{"text": "show me closed tickets", "label": "search_tickets"}
+{"text": "mark T-1733 as resolved", "label": "close_ticket"}
+{"text": "label T-1983 with the right category", "label": "triage_ticket"}
+{"text": "T-1195 can be closed now", "label": "close_ticket"}
+{"text": "find me a hotel in Lagos", "label": "out_of_scope"}
+{"text": "this is critical, escalate T-1773", "label": "escalate_ticket"}
+{"text": "make a follow-up task for T-1597", "label": "create_task"}
+{"text": "log an action item to check webhook delivery logs", "label": "create_task"}
+{"text": "log an action item to update the docs", "label": "create_task"}
+{"text": "teach Kenji how to play chess", "label": "out_of_scope"}
+{"text": "pull up tickets on CSV export", "label": "search_tickets"}
+{"text": "plan a weekend trip to Mumbai", "label": "out_of_scope"}
+{"text": "finish off T-1824 and mark it resolved", "label": "close_ticket"}
+{"text": "make a follow-up task for T-1904", "label": "create_task"}
+{"text": "page on-call about T-1243", "label": "escalate_ticket"}
+{"text": "add a task for Lena: update the docs", "label": "create_task"}
+{"text": "get me everything related to refund", "label": "search_tickets"}
+{"text": "escalate T-1916, customer is furious", "label": "escalate_ticket"}
+{"text": "what's the news in Seoul", "label": "out_of_scope"}
+{"text": "push T-1151 up to urgent", "label": "escalate_ticket"}
+{"text": "T-1959 is done, close it", "label": "close_ticket"}
+{"text": "classify T-1546 and set its priority", "label": "triage_ticket"}
+{"text": "send a friendly reply on T-1616", "label": "draft_reply"}
+{"text": "this is critical, escalate T-1414", "label": "escalate_ticket"}
+{"text": "draft a response for T-1695", "label": "draft_reply"}
+{"text": "Kenji wants restaurant suggestions in Lagos", "label": "out_of_scope"}
+{"text": "compose an email reply for T-1417", "label": "draft_reply"}
+{"text": "triage T-1061", "label": "triage_ticket"}
+{"text": "set an alarm for 7 am", "label": "out_of_scope"}
+{"text": "pull up tickets on billing", "label": "search_tickets"}
+{"text": "close T-1349", "label": "close_ticket"}
+{"text": "add a task for Priya: reproduce the crash", "label": "create_task"}
+{"text": "compose an email reply for T-1685", "label": "draft_reply"}
+{"text": "draft an apology for T-1196", "label": "draft_reply"}
+{"text": "set category and priority for T-1444", "label": "triage_ticket"}
+{"text": "can you prioritize T-1647?", "label": "triage_ticket"}
+{"text": "send a friendly reply on T-1185", "label": "draft_reply"}
+{"text": "new task: follow up next week", "label": "create_task"}
+{"text": "what's the weather in Oslo", "label": "out_of_scope"}
+{"text": "remind Priya to check the payment logs", "label": "create_task"}
+{"text": "escalate T-1947 to Priya", "label": "escalate_ticket"}
+{"text": "plan a weekend trip to Lima", "label": "out_of_scope"}
+{"text": "make a follow-up task for T-1663", "label": "create_task"}
+{"text": "get back to the customer about T-1524", "label": "draft_reply"}
+{"text": "T-1238 can be closed now", "label": "close_ticket"}
+{"text": "compose an email reply for T-1748", "label": "draft_reply"}
+{"text": "reply to T-1480", "label": "draft_reply"}
+{"text": "prepare a reply to T-1986 and send it", "label": "draft_reply"}
+{"text": "write a formal response to T-1498", "label": "draft_reply"}
+{"text": "which tickets talk about refund?", "label": "search_tickets"}
+{"text": "page on-call about T-1997", "label": "escalate_ticket"}
+{"text": "mark T-1080 as resolved", "label": "close_ticket"}
+{"text": "categorize T-1822", "label": "triage_ticket"}
+{"text": "page on-call about T-1480", "label": "escalate_ticket"}
+{"text": "sort out the priority on T-1041", "label": "triage_ticket"}
+{"text": "make a follow-up task for T-1919", "label": "create_task"}
+{"text": "bump T-1782 to urgent and assign Aisha", "label": "escalate_ticket"}
+{"text": "close out T-1629", "label": "close_ticket"}
+{"text": "get Lena on T-1839 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "write back to the customer on T-1709", "label": "draft_reply"}
+{"text": "set an alarm for 8 am", "label": "out_of_scope"}
+{"text": "push T-1321 up to urgent", "label": "escalate_ticket"}
+{"text": "add a task for Aisha: review the SSO config", "label": "create_task"}
+{"text": "raise T-1210 to the highest priority", "label": "escalate_ticket"}
+{"text": "answer the customer in T-1488", "label": "draft_reply"}
+{"text": "label T-1981 with the right category", "label": "triage_ticket"}
+{"text": "compose an email reply for T-1836", "label": "draft_reply"}
+{"text": "set category and priority for T-1392", "label": "triage_ticket"}
+{"text": "this is critical, escalate T-1967", "label": "escalate_ticket"}
+{"text": "close out T-1513", "label": "close_ticket"}
+{"text": "T-1280 needs to be escalated", "label": "escalate_ticket"}
+{"text": "add a task for Lena: call the customer back", "label": "create_task"}
+{"text": "list tickets mentioning billing", "label": "search_tickets"}
+{"text": "set up a task for Ravi about T-1281", "label": "create_task"}
+{"text": "T-1274 is done, close it", "label": "close_ticket"}
+{"text": "draft an apology for T-1061", "label": "draft_reply"}
+{"text": "page on-call about T-1155", "label": "escalate_ticket"}
+{"text": "how far is Berlin from London", "label": "out_of_scope"}
+{"text": "what's the news in Berlin", "label": "out_of_scope"}
+{"text": "this is critical, escalate T-1191", "label": "escalate_ticket"}
+{"text": "look up all resolved tickets about CSV export", "label": "search_tickets"}
+{"text": "classify T-1522 and set its priority", "label": "triage_ticket"}
+{"text": "resolve ticket T-1448", "label": "close_ticket"}
+{"text": "raise T-1598 to the highest priority", "label": "escalate_ticket"}
+{"text": "bump T-1229 to urgent and assign Marco", "label": "escalate_ticket"}
+{"text": "plan a weekend trip to Berlin", "label": "out_of_scope"}
+{"text": "prepare a reply to T-1498 and send it", "label": "draft_reply"}
+{"text": "draft a response for T-1929", "label": "draft_reply"}
+{"text": "get back to the customer about T-1068", "label": "draft_reply"}
+{"text": "push T-1221 up to urgent", "label": "escalate_ticket"}
+{"text": "flag T-1178 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "make a follow-up task for T-1737", "label": "create_task"}
+{"text": "set category and priority for T-1322", "label": "triage_ticket"}
+{"text": "draft an apology for T-1691", "label": "draft_reply"}
+{"text": "finish off T-1283 and mark it resolved", "label": "close_ticket"}
+{"text": "compose an email reply for T-1505", "label": "draft_reply"}
+{"text": "reply to T-1966", "label": "draft_reply"}
+{"text": "answer the customer in T-1492", "label": "draft_reply"}
+{"text": "get back to the customer about T-1993", "label": "draft_reply"}
+{"text": "prepare a reply to T-1038 and send it", "label": "draft_reply"}
+{"text": "shut T-1654, the customer confirmed", "label": "close_ticket"}
+{"text": "track a task to verify the refund", "label": "create_task"}
+{"text": "reply to T-1502", "label": "draft_reply"}
+{"text": "put follow up next week on Priya's task list", "label": "create_task"}
+{"text": "please triage ticket T-1477", "label": "triage_ticket"}
+{"text": "close out T-1323", "label": "close_ticket"}
+{"text": "figure out what kind of issue T-1991 is", "label": "triage_ticket"}
+{"text": "set T-1622 to closed", "label": "close_ticket"}
+{"text": "set category and priority for T-1516", "label": "triage_ticket"}
+{"text": "reply to T-1334", "label": "draft_reply"}
+{"text": "add a task for Marco: check the payment logs", "label": "create_task"}
+{"text": "finish off T-1152 and mark it resolved", "label": "close_ticket"}
+{"text": "close out T-1633", "label": "close_ticket"}
+{"text": "flag T-1796 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "teach Zoe how to play chess", "label": "out_of_scope"}
+{"text": "bump T-1617 to urgent and assign Kenji", "label": "escalate_ticket"}
+{"text": "generate a logo for Priya's band", "label": "out_of_scope"}
+{"text": "can you prioritize T-1505?", "label": "triage_ticket"}
+{"text": "push T-1717 up to urgent", "label": "escalate_ticket"}
+{"text": "tell me a joke", "label": "out_of_scope"}
+{"text": "close T-1809", "label": "close_ticket"}
+{"text": "make T-1068 urgent", "label": "escalate_ticket"}
+{"text": "raise T-1106 to the highest priority", "label": "escalate_ticket"}
+{"text": "let the customer on T-1289 know we're on it", "label": "draft_reply"}
+{"text": "work out how severe T-1274 is and tag it", "label": "triage_ticket"}
+{"text": "we fixed T-1091, mark it solved", "label": "close_ticket"}
+{"text": "respond to T-1061 apologizing for the delay", "label": "draft_reply"}
+{"text": "escalate T-1879, customer is furious", "label": "escalate_ticket"}
+{"text": "make a follow-up task for T-1192", "label": "create_task"}
+{"text": "please triage ticket T-1767", "label": "triage_ticket"}
+{"text": "resolve ticket T-1001", "label": "close_ticket"}
+{"text": "create a task to reproduce the crash for Sofia", "label": "create_task"}
+{"text": "can you prioritize T-1470?", "label": "triage_ticket"}
+{"text": "close T-1855", "label": "close_ticket"}
+{"text": "Priya wants restaurant suggestions in Lima", "label": "out_of_scope"}
+{"text": "bump T-1447 to urgent and assign Priya", "label": "escalate_ticket"}
+{"text": "T-1011 is done, close it", "label": "close_ticket"}
+{"text": "get me everything related to webhook", "label": "search_tickets"}
+{"text": "draft a response for T-1682", "label": "draft_reply"}
+{"text": "prepare a reply to T-1851 and send it", "label": "draft_reply"}
+{"text": "play some music", "label": "out_of_scope"}
+{"text": "label T-1801 with the right category", "label": "triage_ticket"}
+{"text": "triage T-1999", "label": "triage_ticket"}
+{"text": "let the customer on T-1252 know we're on it", "label": "draft_reply"}
+{"text": "answer the customer in T-1730", "label": "draft_reply"}
+{"text": "page on-call about T-1339", "label": "escalate_ticket"}
+{"text": "T-1936 can be closed now", "label": "close_ticket"}
+{"text": "raise T-1809 to the highest priority", "label": "escalate_ticket"}
+{"text": "this is critical, escalate T-1125", "label": "escalate_ticket"}
+{"text": "draft an apology for T-1045", "label": "draft_reply"}
+{"text": "track a task to check the payment logs", "label": "create_task"}
+{"text": "create a to-do to verify the refund on T-1298", "label": "create_task"}
+{"text": "reply to T-1449", "label": "draft_reply"}
+{"text": "mark T-1389 done", "label": "close_ticket"}
+{"text": "escalate T-1086 to Marco", "label": "escalate_ticket"}
+{"text": "sort out the priority on T-1044", "label": "triage_ticket"}
+{"text": "what's the weather in Lagos", "label": "out_of_scope"}
+{"text": "respond to T-1148 apologizing for the delay", "label": "draft_reply"}
+{"text": "write a formal response to T-1845", "label": "draft_reply"}
+{"text": "make T-1226 urgent", "label": "escalate_ticket"}
+{"text": "plan a weekend trip to Oslo", "label": "out_of_scope"}
+{"text": "write a formal response to T-1311", "label": "draft_reply"}
+{"text": "reply to T-1763", "label": "draft_reply"}
+{"text": "add a todo: call the customer back", "label": "create_task"}
+{"text": "what's the weather in Austin", "label": "out_of_scope"}
+{"text": "create a task to call the customer back for Sofia", "label": "create_task"}
+{"text": "let the customer on T-1872 know we're on it", "label": "draft_reply"}
+{"text": "Lena wants restaurant suggestions in Seoul", "label": "out_of_scope"}
+{"text": "classify T-1217 and set its priority", "label": "triage_ticket"}
+{"text": "put check the payment logs on Priya's task list", "label": "create_task"}
+{"text": "write a formal response to T-1995", "label": "draft_reply"}
+{"text": "T-1877 can be closed now", "label": "close_ticket"}
+{"text": "T-1830 needs to be escalated", "label": "escalate_ticket"}
+{"text": "remind Zoe to update the docs", "label": "create_task"}
+{"text": "show me pending tickets", "label": "search_tickets"}
+{"text": "push T-1109 up to urgent", "label": "escalate_ticket"}
+{"text": "escalate T-1596", "label": "escalate_ticket"}
+{"text": "escalate T-1955", "label": "escalate_ticket"}
+{"text": "work out how severe T-1407 is and tag it", "label": "triage_ticket"}
+{"text": "bump T-1226 to urgent and assign Ravi", "label": "escalate_ticket"}
+{"text": "get back to the customer about T-1249", "label": "draft_reply"}
+{"text": "please triage ticket T-1068", "label": "triage_ticket"}
+{"text": "how far is Paris from London", "label": "out_of_scope"}
+{"text": "look up all open tickets about webhook", "label": "search_tickets"}
+{"text": "what's the weather in Seoul", "label": "out_of_scope"}
+{"text": "mark T-1417 as resolved", "label": "close_ticket"}
+{"text": "figure out what kind of issue T-1385 is", "label": "triage_ticket"}
+{"text": "close out T-1318", "label": "close_ticket"}
+{"text": "write back to the customer on T-1670", "label": "draft_reply"}
+{"text": "escalate T-1992", "label": "escalate_ticket"}
+{"text": "can you prioritize T-1667?", "label": "triage_ticket"}
+{"text": "escalate T-1068, customer is furious", "label": "escalate_ticket"}
+{"text": "label T-1232 with the right category", "label": "triage_ticket"}
+{"text": "mark T-1930 as resolved", "label": "close_ticket"}
+{"text": "T-1389 can be closed now", "label": "close_ticket"}
+{"text": "set up a task for Lena about T-1603", "label": "create_task"}
+{"text": "set category and priority for T-1904", "label": "triage_ticket"}
+{"text": "escalate T-1192", "label": "escalate_ticket"}
+{"text": "classify T-1283 and set its priority", "label": "triage_ticket"}
+{"text": "figure out what kind of issue T-1859 is", "label": "triage_ticket"}
+{"text": "let the customer on T-1691 know we're on it", "label": "draft_reply"}
+{"text": "triage T-1599", "label": "triage_ticket"}
+{"text": "Lena wants restaurant suggestions in Paris", "label": "out_of_scope"}
+{"text": "create a task to reproduce the crash for Aisha", "label": "create_task"}
+{"text": "T-1224 needs to be escalated", "label": "escalate_ticket"}
+{"text": "finish off T-1616 and mark it resolved", "label": "close_ticket"}
+{"text": "close T-1209", "label": "close_ticket"}
+{"text": "create a to-do to update the docs on T-1889", "label": "create_task"}
+{"text": "escalate T-1195, customer is furious", "label": "escalate_ticket"}
+{"text": "can you prioritize T-1642?", "label": "triage_ticket"}
+{"text": "sort out the priority on T-1938", "label": "triage_ticket"}
+{"text": "triage T-1331", "label": "triage_ticket"}
+{"text": "find tickets about API errors", "label": "search_tickets"}
+{"text": "search for CSV export tickets", "label": "search_tickets"}
+{"text": "please resolve T-1387", "label": "close_ticket"}
+{"text": "list tickets mentioning slow dashboard", "label": "search_tickets"}
+{"text": "resolve ticket T-1330", "label": "close_ticket"}
+{"text": "mark T-1924 done", "label": "close_ticket"}
+{"text": "what's the news in Lima", "label": "out_of_scope"}
+{"text": "answer the customer in T-1964", "label": "draft_reply"}
+{"text": "push T-1330 up to urgent", "label": "escalate_ticket"}
+{"text": "escalate T-1155", "label": "escalate_ticket"}
+{"text": "run triage on T-1979", "label": "triage_ticket"}
+{"text": "flag T-1158 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "can you prioritize T-1270?", "label": "triage_ticket"}
+{"text": "list tickets mentioning CSV export", "label": "search_tickets"}
+{"text": "figure out what kind of issue T-1650 is", "label": "triage_ticket"}
+{"text": "mark T-1316 as resolved", "label": "close_ticket"}
+{"text": "any tickets regarding SSO?", "label": "search_tickets"}
+{"text": "create a task to review the SSO config for Sofia", "label": "create_task"}
+{"text": "finish off T-1664 and mark it resolved", "label": "close_ticket"}
+{"text": "remind Priya to reproduce the crash", "label": "create_task"}
+{"text": "find me a hotel in Mumbai", "label": "out_of_scope"}
+{"text": "please triage ticket T-1403", "label": "triage_ticket"}
+{"text": "open a follow-up task to follow up next week", "label": "create_task"}
+{"text": "draft a response for T-1802", "label": "draft_reply"}
+{"text": "escalate T-1351", "label": "escalate_ticket"}
+{"text": "please triage ticket T-1628", "label": "triage_ticket"}
+{"text": "create a task to update the docs for Omar", "label": "create_task"}
+{"text": "get me everything related to billing", "label": "search_tickets"}
+{"text": "set up a task for Ravi about T-1370", "label": "create_task"}
+{"text": "set up a task for Lena about T-1841", "label": "create_task"}
+{"text": "figure out what kind of issue T-1050 is", "label": "triage_ticket"}
+{"text": "assess T-1926 and categorise it", "label": "triage_ticket"}
+{"text": "bump T-1093 to urgent and assign Omar", "label": "escalate_ticket"}
+{"text": "look up all pending tickets about 2FA", "label": "search_tickets"}
+{"text": "figure out what kind of issue T-1697 is", "label": "triage_ticket"}
+{"text": "mark T-1929 as resolved", "label": "close_ticket"}
+{"text": "generate a logo for Ravi's band", "label": "out_of_scope"}
+{"text": "find tickets about webhook", "label": "search_tickets"}
+{"text": "triage T-1846", "label": "triage_ticket"}
+{"text": "T-1491 is done, close it", "label": "close_ticket"}
+{"text": "what's a good gift for Kenji", "label": "out_of_scope"}
+{"text": "track a task to reproduce the crash", "label": "create_task"}
+{"text": "prepare a reply to T-1367 and send it", "label": "draft_reply"}
+{"text": "respond to T-1989 apologizing for the delay", "label": "draft_reply"}
+{"text": "get Lena on T-1006 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "escalate T-1058, customer is furious", "label": "escalate_ticket"}
+{"text": "sort out the priority on T-1337", "label": "triage_ticket"}
+{"text": "search the queue for SSO", "label": "search_tickets"}
+{"text": "triage T-1711", "label": "triage_ticket"}
+{"text": "let the customer on T-1735 know we're on it", "label": "draft_reply"}
+{"text": "put follow up next week on Sofia's task list", "label": "create_task"}
+{"text": "triage T-1096", "label": "triage_ticket"}
+{"text": "create a to-do to check the payment logs on T-1341", "label": "create_task"}
+{"text": "teach Tom how to play chess", "label": "out_of_scope"}
+{"text": "please resolve T-1177", "label": "close_ticket"}
+{"text": "open a follow-up task to call the customer back", "label": "create_task"}
+{"text": "make T-1750 urgent", "label": "escalate_ticket"}
+{"text": "translate hello into Spanish", "label": "out_of_scope"}
+{"text": "get back to the customer about T-1825", "label": "draft_reply"}
+{"text": "mark T-1965 as resolved", "label": "close_ticket"}
+{"text": "send a friendly reply on T-1877", "label": "draft_reply"}
+{"text": "create a to-do to verify the refund on T-1710", "label": "create_task"}
+{"text": "find tickets about 2FA", "label": "search_tickets"}
+{"text": "T-1616 needs to be escalated", "label": "escalate_ticket"}
+{"text": "figure out what kind of issue T-1617 is", "label": "triage_ticket"}
+{"text": "assess T-1423 and categorise it", "label": "triage_ticket"}
+{"text": "escalate T-1714", "label": "escalate_ticket"}
+{"text": "flag T-1293 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "raise T-1701 to the highest priority", "label": "escalate_ticket"}
+{"text": "sort out the priority on T-1372", "label": "triage_ticket"}
+{"text": "remind Sofia to reproduce the crash", "label": "create_task"}
+{"text": "escalate T-1227 to Priya", "label": "escalate_ticket"}
+{"text": "finish off T-1066 and mark it resolved", "label": "close_ticket"}
+{"text": "shut T-1645, the customer confirmed", "label": "close_ticket"}
+{"text": "close out T-1030", "label": "close_ticket"}
+{"text": "classify T-1489 and set its priority", "label": "triage_ticket"}
+{"text": "set up a task for Ravi about T-1131", "label": "create_task"}
+{"text": "draft a response for T-1258", "label": "draft_reply"}
+{"text": "label T-1087 with the right category", "label": "triage_ticket"}
+{"text": "bump T-1762 to urgent and assign Omar", "label": "escalate_ticket"}
+{"text": "escalate T-1100, customer is furious", "label": "escalate_ticket"}
+{"text": "reply to T-1264", "label": "draft_reply"}
+{"text": "write a poem about Oslo", "label": "out_of_scope"}
+{"text": "respond to T-1589 apologizing for the delay", "label": "draft_reply"}
+{"text": "we fixed T-1119, mark it solved", "label": "close_ticket"}
+{"text": "flag T-1273 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "remind Sofia to follow up next week", "label": "create_task"}
+{"text": "classify T-1453 and set its priority", "label": "triage_ticket"}
+{"text": "we fixed T-1075, mark it solved", "label": "close_ticket"}
+{"text": "mark T-1227 done", "label": "close_ticket"}
+{"text": "make T-1544 urgent", "label": "escalate_ticket"}
+{"text": "classify T-1140 and set its priority", "label": "triage_ticket"}
+{"text": "write a formal response to T-1371", "label": "draft_reply"}
+{"text": "create a to-do to reproduce the crash on T-1424", "label": "create_task"}
+{"text": "find me a hotel in Berlin", "label": "out_of_scope"}
+{"text": "sort out the priority on T-1976", "label": "triage_ticket"}
+{"text": "categorize T-1564", "label": "triage_ticket"}
+{"text": "what's the weather in Mumbai", "label": "out_of_scope"}
+{"text": "search for invoice tickets", "label": "search_tickets"}
+{"text": "let the customer on T-1276 know we're on it", "label": "draft_reply"}
+{"text": "write a poem about Lagos", "label": "out_of_scope"}
+{"text": "look up all open tickets about billing", "label": "search_tickets"}
+{"text": "put reproduce the crash on Zoe's task list", "label": "create_task"}
+{"text": "make a follow-up task for T-1587", "label": "create_task"}
+{"text": "what's a good gift for Lena", "label": "out_of_scope"}
+{"text": "shut T-1360, the customer confirmed", "label": "close_ticket"}
+{"text": "draft a response for T-1524", "label": "draft_reply"}
+{"text": "show me open tickets", "label": "search_tickets"}
+{"text": "sort out the priority on T-1050", "label": "triage_ticket"}
+{"text": "close out T-1872", "label": "close_ticket"}
+{"text": "write a formal response to T-1917", "label": "draft_reply"}
+{"text": "log an action item to reproduce the crash", "label": "create_task"}
+{"text": "we fixed T-1619, mark it solved", "label": "close_ticket"}
+{"text": "mark T-1370 done", "label": "close_ticket"}
+{"text": "pull up tickets on dark mode", "label": "search_tickets"}
+{"text": "push T-1864 up to urgent", "label": "escalate_ticket"}
+{"text": "answer the customer in T-1459", "label": "draft_reply"}
+{"text": "set category and priority for T-1409", "label": "triage_ticket"}
+{"text": "reply to T-1154", "label": "draft_reply"}
+{"text": "please resolve T-1402", "label": "close_ticket"}
+{"text": "respond to T-1040 apologizing for the delay", "label": "draft_reply"}
+{"text": "prepare a reply to T-1011 and send it", "label": "draft_reply"}
+{"text": "remind Tom to review the SSO config", "label": "create_task"}
+{"text": "resolve ticket T-1822", "label": "close_ticket"}
+{"text": "write back to the customer on T-1171", "label": "draft_reply"}
+{"text": "resolve ticket T-1311", "label": "close_ticket"}
+{"text": "raise T-1214 to the highest priority", "label": "escalate_ticket"}
+{"text": "close out T-1637", "label": "close_ticket"}
+{"text": "close T-1657", "label": "close_ticket"}
+{"text": "draft an apology for T-1191", "label": "draft_reply"}
+{"text": "get back to the customer about T-1168", "label": "draft_reply"}
+{"text": "shut T-1292, the customer confirmed", "label": "close_ticket"}
+{"text": "set an alarm for 5 am", "label": "out_of_scope"}
+{"text": "finish off T-1266 and mark it resolved", "label": "close_ticket"}
+{"text": "categorize T-1820", "label": "triage_ticket"}
+{"text": "prepare a reply to T-1141 and send it", "label": "draft_reply"}
+{"text": "we fixed T-1116, mark it solved", "label": "close_ticket"}
+{"text": "remind Zoe to review the SSO config", "label": "create_task"}
+{"text": "look up all resolved tickets about billing", "label": "search_tickets"}
+{"text": "run triage on T-1695", "label": "triage_ticket"}
+{"text": "escalate T-1812, customer is furious", "label": "escalate_ticket"}
+{"text": "categorize T-1940", "label": "triage_ticket"}
+{"text": "prepare a reply to T-1660 and send it", "label": "draft_reply"}
+{"text": "reply to T-1740", "label": "draft_reply"}
+{"text": "close out T-1067", "label": "close_ticket"}
+{"text": "sort out the priority on T-1881", "label": "triage_ticket"}
+{"text": "make a follow-up task for T-1792", "label": "create_task"}
+{"text": "classify T-1429 and set its priority", "label": "triage_ticket"}
+{"text": "create a task to follow up next week for Zoe", "label": "create_task"}
+{"text": "assess T-1717 and categorise it", "label": "triage_ticket"}
+{"text": "remind Marco to review the SSO config", "label": "create_task"}
+{"text": "teach Ravi how to play chess", "label": "out_of_scope"}
+{"text": "search the queue for slow dashboard", "label": "search_tickets"}
+{"text": "compose an email reply for T-1933", "label": "draft_reply"}
+{"text": "flag T-1983 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "can you prioritize T-1014?", "label": "triage_ticket"}
+{"text": "any tickets regarding refund?", "label": "search_tickets"}
+{"text": "answer the customer in T-1805", "label": "draft_reply"}
+{"text": "get Omar on T-1655 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "set category and priority for T-1659", "label": "triage_ticket"}
+{"text": "add a todo: reproduce the crash", "label": "create_task"}
+{"text": "pull up tickets on login", "label": "search_tickets"}
+{"text": "shut T-1624, the customer confirmed", "label": "close_ticket"}
+{"text": "set up a task for Sofia about T-1105", "label": "create_task"}
+{"text": "assess T-1912 and categorise it", "label": "triage_ticket"}
+{"text": "bump T-1356 to urgent and assign Omar", "label": "escalate_ticket"}
+{"text": "categorize T-1224", "label": "triage_ticket"}
+{"text": "set up a task for Omar about T-1402", "label": "create_task"}
+{"text": "reply to T-1355", "label": "draft_reply"}
+{"text": "get Aisha on T-1527 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "look up all resolved tickets about webhook", "label": "search_tickets"}
+{"text": "T-1297 needs to be escalated", "label": "escalate_ticket"}
+{"text": "add a task for Zoe: reproduce the crash", "label": "create_task"}
+{"text": "new task: call the customer back", "label": "create_task"}
+{"text": "set up a task for Tom about T-1533", "label": "create_task"}
+{"text": "search the queue for refund", "label": "search_tickets"}
+{"text": "flag T-1701 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "please triage ticket T-1053", "label": "triage_ticket"}
+{"text": "reply to T-1049", "label": "draft_reply"}
+{"text": "run triage on T-1363", "label": "triage_ticket"}
+{"text": "put call the customer back on Lena's task list", "label": "create_task"}
+{"text": "T-1902 can be closed now", "label": "close_ticket"}
+{"text": "close T-1736", "label": "close_ticket"}
+{"text": "prepare a reply to T-1453 and send it", "label": "draft_reply"}
+{"text": "close T-1777", "label": "close_ticket"}
+{"text": "figure out what kind of issue T-1212 is", "label": "triage_ticket"}
+{"text": "triage T-1083", "label": "triage_ticket"}
+{"text": "this is critical, escalate T-1507", "label": "escalate_ticket"}
+{"text": "label T-1828 with the right category", "label": "triage_ticket"}
+{"text": "close T-1813", "label": "close_ticket"}
+{"text": "please resolve T-1773", "label": "close_ticket"}
+{"text": "T-1374 needs to be escalated", "label": "escalate_ticket"}
+{"text": "respond to T-1727 apologizing for the delay", "label": "draft_reply"}
+{"text": "set T-1246 to closed", "label": "close_ticket"}
+{"text": "teach Priya how to play chess", "label": "out_of_scope"}
+{"text": "close out T-1495", "label": "close_ticket"}
+{"text": "mark T-1805 as resolved", "label": "close_ticket"}
+{"text": "push T-1409 up to urgent", "label": "escalate_ticket"}
+{"text": "search the queue for password reset", "label": "search_tickets"}
+{"text": "list all closed tickets", "label": "search_tickets"}
+{"text": "this is critical, escalate T-1992", "label": "escalate_ticket"}
+{"text": "add a task for Tom: check webhook delivery logs", "label": "create_task"}
+{"text": "assess T-1754 and categorise it", "label": "triage_ticket"}
+{"text": "categorize T-1058", "label": "triage_ticket"}
+{"text": "escalate T-1526", "label": "escalate_ticket"}
+{"text": "send a friendly reply on T-1087", "label": "draft_reply"}
+{"text": "close T-1409", "label": "close_ticket"}
+{"text": "send a friendly reply on T-1274", "label": "draft_reply"}
+{"text": "categorize T-1350", "label": "triage_ticket"}
+{"text": "track a task to update the docs", "label": "create_task"}
+{"text": "set category and priority for T-1068", "label": "triage_ticket"}
+{"text": "flag T-1021 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "mark T-1901 done", "label": "close_ticket"}
+{"text": "escalate T-1323, customer is furious", "label": "escalate_ticket"}
+{"text": "push T-1619 up to urgent", "label": "escalate_ticket"}
+{"text": "mark T-1473 done", "label": "close_ticket"}
+{"text": "escalate T-1977, customer is furious", "label": "escalate_ticket"}
+{"text": "make a follow-up task for T-1405", "label": "create_task"}
+{"text": "make a follow-up task for T-1993", "label": "create_task"}
+{"text": "mark T-1979 done", "label": "close_ticket"}
+{"text": "set category and priority for T-1252", "label": "triage_ticket"}
+{"text": "escalate T-1179, customer is furious", "label": "escalate_ticket"}
+{"text": "set up a task for Omar about T-1209", "label": "create_task"}
+{"text": "T-1707 can be closed now", "label": "close_ticket"}
+{"text": "close T-1707", "label": "close_ticket"}
+{"text": "draft an apology for T-1845", "label": "draft_reply"}
+{"text": "flag T-1477 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "draft a response for T-1310", "label": "draft_reply"}
+{"text": "search for slow dashboard tickets", "label": "search_tickets"}
+{"text": "open a follow-up task to update the docs", "label": "create_task"}
+{"text": "push T-1283 up to urgent", "label": "escalate_ticket"}
+{"text": "look up all pending tickets about slow dashboard", "label": "search_tickets"}
+{"text": "categorize T-1883", "label": "triage_ticket"}
+{"text": "generate a logo for Marco's band", "label": "out_of_scope"}
+{"text": "let the customer on T-1824 know we're on it", "label": "draft_reply"}
+{"text": "close T-1398", "label": "close_ticket"}
+{"text": "shut T-1544, the customer confirmed", "label": "close_ticket"}
+{"text": "we fixed T-1830, mark it solved", "label": "close_ticket"}
+{"text": "order pizza for the team", "label": "out_of_scope"}
+{"text": "escalate T-1065", "label": "escalate_ticket"}
+{"text": "get Tom on T-1289 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "set T-1375 to closed", "label": "close_ticket"}
+{"text": "mark T-1439 done", "label": "close_ticket"}
+{"text": "make a follow-up task for T-1697", "label": "create_task"}
+{"text": "bump T-1163 to urgent and assign Sofia", "label": "escalate_ticket"}
+{"text": "open a follow-up task to review the SSO config", "label": "create_task"}
+{"text": "generate a logo for Tom's band", "label": "out_of_scope"}
+{"text": "pull up tickets on password reset", "label": "search_tickets"}
+{"text": "raise T-1767 to the highest priority", "label": "escalate_ticket"}
+{"text": "set T-1534 to closed", "label": "close_ticket"}
+{"text": "work out how severe T-1635 is and tag it", "label": "triage_ticket"}
+{"text": "finish off T-1256 and mark it resolved", "label": "close_ticket"}
+{"text": "raise T-1729 to the highest priority", "label": "escalate_ticket"}
+{"text": "classify T-1159 and set its priority", "label": "triage_ticket"}
+{"text": "which tickets talk about billing?", "label": "search_tickets"}
+{"text": "mark T-1866 as resolved", "label": "close_ticket"}
+{"text": "Priya wants restaurant suggestions in Paris", "label": "out_of_scope"}
+{"text": "run triage on T-1660", "label": "triage_ticket"}
+{"text": "T-1914 can be closed now", "label": "close_ticket"}
+{"text": "T-1639 needs to be escalated", "label": "escalate_ticket"}
+{"text": "what's a good gift for Omar", "label": "out_of_scope"}
+{"text": "push T-1751 up to urgent", "label": "escalate_ticket"}
+{"text": "look up all resolved tickets about dark mode", "label": "search_tickets"}
+{"text": "Kenji wants restaurant suggestions in Berlin", "label": "out_of_scope"}
+{"text": "look up all open tickets about SSO", "label": "search_tickets"}
+{"text": "triage T-1967", "label": "triage_ticket"}
+{"text": "triage T-1444", "label": "triage_ticket"}
+{"text": "set T-1698 to closed", "label": "close_ticket"}
+{"text": "escalate T-1519 to Priya", "label": "escalate_ticket"}
+{"text": "please triage ticket T-1237", "label": "triage_ticket"}
+{"text": "Ravi wants restaurant suggestions in Berlin", "label": "out_of_scope"}
+{"text": "this is critical, escalate T-1894", "label": "escalate_ticket"}
+{"text": "resolve ticket T-1667", "label": "close_ticket"}
+{"text": "categorize T-1927", "label": "triage_ticket"}
+{"text": "set T-1612 to closed", "label": "close_ticket"}
+{"text": "work out how severe T-1726 is and tag it", "label": "triage_ticket"}
+{"text": "escalate T-1514", "label": "escalate_ticket"}
+{"text": "categorize T-1672", "label": "triage_ticket"}
+{"text": "close out T-1734", "label": "close_ticket"}
+{"text": "generate a logo for Sofia's band", "label": "out_of_scope"}
+{"text": "T-1637 can be closed now", "label": "close_ticket"}
+{"text": "make T-1111 urgent", "label": "escalate_ticket"}
+{"text": "categorize T-1918", "label": "triage_ticket"}
+{"text": "label T-1501 with the right category", "label": "triage_ticket"}
+{"text": "set T-1511 to closed", "label": "close_ticket"}
+{"text": "escalate T-1437", "label": "escalate_ticket"}
+{"text": "can you prioritize T-1372?", "label": "triage_ticket"}
+{"text": "teach Omar how to play chess", "label": "out_of_scope"}
+{"text": "run triage on T-1065", "label": "triage_ticket"}
+{"text": "write a poem about Paris", "label": "out_of_scope"}
+{"text": "find tickets about refund", "label": "search_tickets"}
+{"text": "run triage on T-1297", "label": "triage_ticket"}
+{"text": "reply to T-1310", "label": "draft_reply"}
+{"text": "T-1806 is done, close it", "label": "close_ticket"}
+{"text": "list all pending tickets", "label": "search_tickets"}
+{"text": "send a friendly reply on T-1238", "label": "draft_reply"}
+{"text": "finish off T-1519 and mark it resolved", "label": "close_ticket"}
+{"text": "make T-1117 urgent", "label": "escalate_ticket"}
+{"text": "write a formal response to T-1296", "label": "draft_reply"}
+{"text": "add a task for Zoe: verify the refund", "label": "create_task"}
+{"text": "escalate T-1226, customer is furious", "label": "escalate_ticket"}
+{"text": "get back to the customer about T-1166", "label": "draft_reply"}
+{"text": "create a task to follow up next week for Kenji", "label": "create_task"}
+{"text": "run triage on T-1597", "label": "triage_ticket"}
+{"text": "plan a weekend trip to Austin", "label": "out_of_scope"}
+{"text": "make T-1545 urgent", "label": "escalate_ticket"}
+{"text": "figure out what kind of issue T-1773 is", "label": "triage_ticket"}
+{"text": "put update the docs on Lena's task list", "label": "create_task"}
+{"text": "create a to-do to call the customer back on T-1208", "label": "create_task"}
+{"text": "finish off T-1325 and mark it resolved", "label": "close_ticket"}
+{"text": "find me a hotel in Seoul", "label": "out_of_scope"}
+{"text": "categorize T-1720", "label": "triage_ticket"}
+{"text": "new task: review the SSO config", "label": "create_task"}
+{"text": "compose an email reply for T-1534", "label": "draft_reply"}
+{"text": "search the queue for billing", "label": "search_tickets"}
+{"text": "compose an email reply for T-1015", "label": "draft_reply"}
+{"text": "create a to-do to verify the refund on T-1226", "label": "create_task"}
+{"text": "remind Sofia to update the docs", "label": "create_task"}
+{"text": "send a friendly reply on T-1287", "label": "draft_reply"}
+{"text": "mark T-1157 as resolved", "label": "close_ticket"}
+{"text": "please resolve T-1245", "label": "close_ticket"}
+{"text": "classify T-1767 and set its priority", "label": "triage_ticket"}
+{"text": "T-1165 needs to be escalated", "label": "escalate_ticket"}
+{"text": "add a task for Zoe: update the docs", "label": "create_task"}
+{"text": "find me a hotel in Lima", "label": "out_of_scope"}
+{"text": "mark T-1434 done", "label": "close_ticket"}
+{"text": "shut T-1787, the customer confirmed", "label": "close_ticket"}
+{"text": "can you prioritize T-1258?", "label": "triage_ticket"}
+{"text": "escalate T-1214, customer is furious", "label": "escalate_ticket"}
+{"text": "close T-1137", "label": "close_ticket"}
+{"text": "escalate T-1947 to Aisha", "label": "escalate_ticket"}
+{"text": "write back to the customer on T-1087", "label": "draft_reply"}
+{"text": "set category and priority for T-1414", "label": "triage_ticket"}
+{"text": "we fixed T-1486, mark it solved", "label": "close_ticket"}
+{"text": "add a todo: follow up next week", "label": "create_task"}
+{"text": "set category and priority for T-1356", "label": "triage_ticket"}
+{"text": "what's a good gift for Marco", "label": "out_of_scope"}
+{"text": "can you prioritize T-1275?", "label": "triage_ticket"}
+{"text": "T-1879 can be closed now", "label": "close_ticket"}
+{"text": "resolve ticket T-1250", "label": "close_ticket"}
+{"text": "draft a response for T-1020", "label": "draft_reply"}
+{"text": "assess T-1657 and categorise it", "label": "triage_ticket"}
+{"text": "can you prioritize T-1306?", "label": "triage_ticket"}
+{"text": "Sofia wants restaurant suggestions in Seoul", "label": "out_of_scope"}
+{"text": "shut T-1371, the customer confirmed", "label": "close_ticket"}
+{"text": "please triage ticket T-1284", "label": "triage_ticket"}
+{"text": "raise T-1647 to the highest priority", "label": "escalate_ticket"}
+{"text": "get Priya on T-1075 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "Ravi wants restaurant suggestions in Oslo", "label": "out_of_scope"}
+{"text": "escalate T-1603 to Ravi", "label": "escalate_ticket"}
+{"text": "create a task to review the SSO config for Ravi", "label": "create_task"}
+{"text": "respond to T-1282 apologizing for the delay", "label": "draft_reply"}
+{"text": "escalate T-1341, customer is furious", "label": "escalate_ticket"}
+{"text": "send a friendly reply on T-1378", "label": "draft_reply"}
+{"text": "label T-1178 with the right category", "label": "triage_ticket"}
+{"text": "pull up tickets on 2FA", "label": "search_tickets"}
+{"text": "make a follow-up task for T-1470", "label": "create_task"}
+{"text": "close T-1450", "label": "close_ticket"}
+{"text": "look up all resolved tickets about login", "label": "search_tickets"}
+{"text": "can you prioritize T-1836?", "label": "triage_ticket"}
+{"text": "set T-1171 to closed", "label": "close_ticket"}
+{"text": "find tickets about dark mode", "label": "search_tickets"}
+{"text": "raise T-1248 to the highest priority", "label": "escalate_ticket"}
+{"text": "resolve ticket T-1046", "label": "close_ticket"}
+{"text": "this is critical, escalate T-1333", "label": "escalate_ticket"}
+{"text": "sort out the priority on T-1218", "label": "triage_ticket"}
+{"text": "book me a flight to Delhi", "label": "out_of_scope"}
+{"text": "write back to the customer on T-1509", "label": "draft_reply"}
+{"text": "bump T-1475 to urgent and assign Ravi", "label": "escalate_ticket"}
+{"text": "draft an apology for T-1596", "label": "draft_reply"}
+{"text": "raise T-1258 to the highest priority", "label": "escalate_ticket"}
+{"text": "remind Priya to update the docs", "label": "create_task"}
+{"text": "search the queue for API errors", "label": "search_tickets"}
+{"text": "answer the customer in T-1887", "label": "draft_reply"}
+{"text": "shut T-1507, the customer confirmed", "label": "close_ticket"}
+{"text": "teach Sofia how to play chess", "label": "out_of_scope"}
+{"text": "T-1470 is done, close it", "label": "close_ticket"}
+{"text": "we fixed T-1630, mark it solved", "label": "close_ticket"}
+{"text": "make T-1129 urgent", "label": "escalate_ticket"}
+{"text": "put call the customer back on Omar's task list", "label": "create_task"}
+{"text": "sort out the priority on T-1496", "label": "triage_ticket"}
+{"text": "page on-call about T-1249", "label": "escalate_ticket"}
+{"text": "what's the news in Mumbai", "label": "out_of_scope"}
+{"text": "flag T-1732 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "set up a task for Lena about T-1854", "label": "create_task"}
+{"text": "Omar wants restaurant suggestions in Lima", "label": "out_of_scope"}
+{"text": "T-1754 can be closed now", "label": "close_ticket"}
+{"text": "please triage ticket T-1004", "label": "triage_ticket"}
+{"text": "create a task to update the docs for Ravi", "label": "create_task"}
+{"text": "write back to the customer on T-1257", "label": "draft_reply"}
+{"text": "add a task for Tom: follow up next week", "label": "create_task"}
+{"text": "what's the news in Austin", "label": "out_of_scope"}
+{"text": "set T-1277 to closed", "label": "close_ticket"}
+{"text": "classify T-1481 and set its priority", "label": "triage_ticket"}
+{"text": "work out how severe T-1770 is and tag it", "label": "triage_ticket"}
+{"text": "raise T-1216 to the highest priority", "label": "escalate_ticket"}
+{"text": "respond to T-1935 apologizing for the delay", "label": "draft_reply"}
+{"text": "T-1023 needs to be escalated", "label": "escalate_ticket"}
+{"text": "draft an apology for T-1428", "label": "draft_reply"}
+{"text": "show me resolved tickets", "label": "search_tickets"}
+{"text": "let the customer on T-1867 know we're on it", "label": "draft_reply"}
+{"text": "please triage ticket T-1837", "label": "triage_ticket"}
+{"text": "page on-call about T-1472", "label": "escalate_ticket"}
+{"text": "set up a task for Marco about T-1679", "label": "create_task"}
+{"text": "we fixed T-1895, mark it solved", "label": "close_ticket"}
+{"text": "get back to the customer about T-1291", "label": "draft_reply"}
+{"text": "classify T-1687 and set its priority", "label": "triage_ticket"}
+{"text": "respond to T-1020 apologizing for the delay", "label": "draft_reply"}
+{"text": "this is critical, escalate T-1090", "label": "escalate_ticket"}
+{"text": "close T-1968", "label": "close_ticket"}
+{"text": "mark T-1089 as resolved", "label": "close_ticket"}
+{"text": "let the customer on T-1509 know we're on it", "label": "draft_reply"}
+{"text": "look up all closed tickets about 2FA", "label": "search_tickets"}
+{"text": "assess T-1243 and categorise it", "label": "triage_ticket"}
+{"text": "this is critical, escalate T-1438", "label": "escalate_ticket"}
+{"text": "respond to T-1217 apologizing for the delay", "label": "draft_reply"}
+{"text": "list all open tickets", "label": "search_tickets"}
+{"text": "mark T-1655 done", "label": "close_ticket"}
+{"text": "escalate T-1576 to Lena", "label": "escalate_ticket"}
+{"text": "write back to the customer on T-1522", "label": "draft_reply"}
+{"text": "list tickets mentioning 2FA", "label": "search_tickets"}
+{"text": "list all resolved tickets", "label": "search_tickets"}
+{"text": "send a friendly reply on T-1380", "label": "draft_reply"}
+{"text": "bump T-1299 to urgent and assign Marco", "label": "escalate_ticket"}
+{"text": "run triage on T-1500", "label": "triage_ticket"}
+{"text": "can you prioritize T-1855?", "label": "triage_ticket"}
+{"text": "page on-call about T-1923", "label": "escalate_ticket"}
+{"text": "resolve ticket T-1370", "label": "close_ticket"}
+{"text": "classify T-1543 and set its priority", "label": "triage_ticket"}
+{"text": "how far is Oslo from London", "label": "out_of_scope"}
+{"text": "escalate T-1442 to Sofia", "label": "escalate_ticket"}
+{"text": "set T-1927 to closed", "label": "close_ticket"}
+{"text": "search for API errors tickets", "label": "search_tickets"}
+{"text": "close T-1109", "label": "close_ticket"}
+{"text": "create a to-do to reproduce the crash on T-1199", "label": "create_task"}
+{"text": "can you prioritize T-1031?", "label": "triage_ticket"}
+{"text": "assess T-1336 and categorise it", "label": "triage_ticket"}
+{"text": "respond to T-1793 apologizing for the delay", "label": "draft_reply"}
+{"text": "create a task to check the payment logs for Tom", "label": "create_task"}
+{"text": "write a formal response to T-1004", "label": "draft_reply"}
+{"text": "remind Lena to call the customer back", "label": "create_task"}
+{"text": "which tickets talk about invoice?", "label": "search_tickets"}
+{"text": "summarize this novel", "label": "out_of_scope"}
+{"text": "work out how severe T-1238 is and tag it", "label": "triage_ticket"}
+{"text": "create a to-do to verify the refund on T-1332", "label": "create_task"}
+{"text": "search for webhook tickets", "label": "search_tickets"}
+{"text": "new task: check the payment logs", "label": "create_task"}
+{"text": "please resolve T-1259", "label": "close_ticket"}
+{"text": "shut T-1561, the customer confirmed", "label": "close_ticket"}
+{"text": "raise T-1069 to the highest priority", "label": "escalate_ticket"}
+{"text": "finish off T-1878 and mark it resolved", "label": "close_ticket"}
+{"text": "put follow up next week on Zoe's task list", "label": "create_task"}
+{"text": "bump T-1661 to urgent and assign Omar", "label": "escalate_ticket"}
+{"text": "list tickets mentioning invoice", "label": "search_tickets"}
+{"text": "categorize T-1723", "label": "triage_ticket"}
+{"text": "get back to the customer about T-1242", "label": "draft_reply"}
+{"text": "what's 17 times 23", "label": "out_of_scope"}
+{"text": "label T-1918 with the right category", "label": "triage_ticket"}
+{"text": "please resolve T-1868", "label": "close_ticket"}
+{"text": "reply to T-1446", "label": "draft_reply"}
+{"text": "make T-1447 urgent", "label": "escalate_ticket"}
+{"text": "T-1288 is done, close it", "label": "close_ticket"}
+{"text": "please triage ticket T-1699", "label": "triage_ticket"}
+{"text": "set T-1449 to closed", "label": "close_ticket"}
+{"text": "create a task to review the SSO config for Zoe", "label": "create_task"}
+{"text": "escalate T-1981, customer is furious", "label": "escalate_ticket"}
+{"text": "add a task for Sofia: call the customer back", "label": "create_task"}
+{"text": "what's the news in Oslo", "label": "out_of_scope"}
+{"text": "draft a response for T-1022", "label": "draft_reply"}
+{"text": "resolve ticket T-1773", "label": "close_ticket"}
+{"text": "triage T-1938", "label": "triage_ticket"}
+{"text": "pull up tickets on refund", "label": "search_tickets"}
+{"text": "set T-1979 to closed", "label": "close_ticket"}
+{"text": "respond to T-1606 apologizing for the delay", "label": "draft_reply"}
+{"text": "we fixed T-1752, mark it solved", "label": "close_ticket"}
+{"text": "set up a task for Zoe about T-1994", "label": "create_task"}
+{"text": "which tickets talk about webhook?", "label": "search_tickets"}
+{"text": "make T-1131 urgent", "label": "escalate_ticket"}
+{"text": "teach Marco how to play chess", "label": "out_of_scope"}
+{"text": "remind Omar to check the payment logs", "label": "create_task"}
+{"text": "assess T-1107 and categorise it", "label": "triage_ticket"}
+{"text": "put review the SSO config on Lena's task list", "label": "create_task"}
+{"text": "create a task to check webhook delivery logs for Aisha", "label": "create_task"}
+{"text": "put follow up next week on Lena's task list", "label": "create_task"}
+{"text": "look up all pending tickets about API errors", "label": "search_tickets"}
+{"text": "label T-1941 with the right category", "label": "triage_ticket"}
+{"text": "T-1085 is done, close it", "label": "close_ticket"}
+{"text": "make a follow-up task for T-1049", "label": "create_task"}
+{"text": "page on-call about T-1233", "label": "escalate_ticket"}
+{"text": "create a to-do to check the payment logs on T-1612", "label": "create_task"}
+{"text": "set T-1067 to closed", "label": "close_ticket"}
+{"text": "answer the customer in T-1482", "label": "draft_reply"}
+{"text": "push T-1337 up to urgent", "label": "escalate_ticket"}
+{"text": "write back to the customer on T-1570", "label": "draft_reply"}
+{"text": "write a poem about Seoul", "label": "out_of_scope"}
+{"text": "bump T-1356 to urgent and assign Marco", "label": "escalate_ticket"}
+{"text": "please triage ticket T-1707", "label": "triage_ticket"}
+{"text": "draft an apology for T-1806", "label": "draft_reply"}
+{"text": "mark T-1401 as resolved", "label": "close_ticket"}
+{"text": "draft an apology for T-1700", "label": "draft_reply"}
+{"text": "please resolve T-1481", "label": "close_ticket"}
+{"text": "get Zoe on T-1934 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "get Marco on T-1460 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "reply to T-1344", "label": "draft_reply"}
+{"text": "finish off T-1492 and mark it resolved", "label": "close_ticket"}
+{"text": "make T-1729 urgent", "label": "escalate_ticket"}
+{"text": "draft an apology for T-1022", "label": "draft_reply"}
+{"text": "set up a task for Ravi about T-1559", "label": "create_task"}
+{"text": "answer the customer in T-1773", "label": "draft_reply"}
+{"text": "work out how severe T-1524 is and tag it", "label": "triage_ticket"}
+{"text": "remind Aisha to call the customer back", "label": "create_task"}
+{"text": "draft an apology for T-1616", "label": "draft_reply"}
+{"text": "draft a response for T-1200", "label": "draft_reply"}
+{"text": "mark T-1670 done", "label": "close_ticket"}
+{"text": "create a task to check webhook delivery logs for Lena", "label": "create_task"}
+{"text": "triage T-1963", "label": "triage_ticket"}
+{"text": "flag T-1159 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "add a task for Priya: follow up next week", "label": "create_task"}
+{"text": "resolve ticket T-1987", "label": "close_ticket"}
+{"text": "escalate T-1772 to Marco", "label": "escalate_ticket"}
+{"text": "let the customer on T-1069 know we're on it", "label": "draft_reply"}
+{"text": "T-1164 can be closed now", "label": "close_ticket"}
+{"text": "any tickets regarding slow dashboard?", "label": "search_tickets"}
+{"text": "draft a response for T-1398", "label": "draft_reply"}
+{"text": "make T-1999 urgent", "label": "escalate_ticket"}
+{"text": "figure out what kind of issue T-1595 is", "label": "triage_ticket"}
+{"text": "bump T-1669 to urgent and assign Tom", "label": "escalate_ticket"}
+{"text": "finish off T-1351 and mark it resolved", "label": "close_ticket"}
+{"text": "T-1993 needs to be escalated", "label": "escalate_ticket"}
+{"text": "escalate T-1414 to Aisha", "label": "escalate_ticket"}
+{"text": "compose an email reply for T-1633", "label": "draft_reply"}
+{"text": "page on-call about T-1100", "label": "escalate_ticket"}
+{"text": "look up all resolved tickets about refund", "label": "search_tickets"}
+{"text": "work out how severe T-1144 is and tag it", "label": "triage_ticket"}
+{"text": "set category and priority for T-1399", "label": "triage_ticket"}
+{"text": "create a to-do to update the docs on T-1335", "label": "create_task"}
+{"text": "escalate T-1677 to Lena", "label": "escalate_ticket"}
+{"text": "put update the docs on Zoe's task list", "label": "create_task"}
+{"text": "prepare a reply to T-1113 and send it", "label": "draft_reply"}
+{"text": "compose an email reply for T-1452", "label": "draft_reply"}
+{"text": "write a formal response to T-1740", "label": "draft_reply"}
+{"text": "close T-1647", "label": "close_ticket"}
+{"text": "please resolve T-1378", "label": "close_ticket"}
+{"text": "compose an email reply for T-1532", "label": "draft_reply"}
+{"text": "put verify the refund on Lena's task list", "label": "create_task"}
+{"text": "shut T-1604, the customer confirmed", "label": "close_ticket"}
+{"text": "add a task for Marco: verify the refund", "label": "create_task"}
+{"text": "make T-1279 urgent", "label": "escalate_ticket"}
+{"text": "work out how severe T-1253 is and tag it", "label": "triage_ticket"}
+{"text": "shut T-1323, the customer confirmed", "label": "close_ticket"}
+{"text": "mark T-1453 as resolved", "label": "close_ticket"}
+{"text": "write back to the customer on T-1413", "label": "draft_reply"}
+{"text": "finish off T-1834 and mark it resolved", "label": "close_ticket"}
+{"text": "add a todo: review the SSO config", "label": "create_task"}
+{"text": "run triage on T-1331", "label": "triage_ticket"}
+{"text": "draft a response for T-1034", "label": "draft_reply"}
+{"text": "log an action item to follow up next week", "label": "create_task"}
+{"text": "work out how severe T-1652 is and tag it", "label": "triage_ticket"}
+{"text": "this is critical, escalate T-1455", "label": "escalate_ticket"}
+{"text": "how far is Lima from London", "label": "out_of_scope"}
+{"text": "write back to the customer on T-1190", "label": "draft_reply"}
+{"text": "shut T-1202, the customer confirmed", "label": "close_ticket"}
+{"text": "T-1447 can be closed now", "label": "close_ticket"}
+{"text": "please resolve T-1480", "label": "close_ticket"}
+{"text": "close out T-1197", "label": "close_ticket"}
+{"text": "add a todo: check the payment logs", "label": "create_task"}
+{"text": "mark T-1481 done", "label": "close_ticket"}
+{"text": "assess T-1714 and categorise it", "label": "triage_ticket"}
+{"text": "run triage on T-1987", "label": "triage_ticket"}
+{"text": "sort out the priority on T-1187", "label": "triage_ticket"}
+{"text": "assess T-1307 and categorise it", "label": "triage_ticket"}
+{"text": "create a task to call the customer back for Ravi", "label": "create_task"}
+{"text": "assess T-1027 and categorise it", "label": "triage_ticket"}
+{"text": "look up all closed tickets about login", "label": "search_tickets"}
+{"text": "draft a response for T-1733", "label": "draft_reply"}
+{"text": "write a formal response to T-1362", "label": "draft_reply"}
+{"text": "T-1907 is done, close it", "label": "close_ticket"}
+{"text": "we fixed T-1784, mark it solved", "label": "close_ticket"}
+{"text": "get Kenji on T-1288 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "close out T-1741", "label": "close_ticket"}
+{"text": "create a task to check webhook delivery logs for Zoe", "label": "create_task"}
+{"text": "escalate T-1580, customer is furious", "label": "escalate_ticket"}
+{"text": "escalate T-1998 to Priya", "label": "escalate_ticket"}
+{"text": "label T-1510 with the right category", "label": "triage_ticket"}
+{"text": "set up a task for Kenji about T-1182", "label": "create_task"}
+{"text": "any tickets regarding password reset?", "label": "search_tickets"}
+{"text": "create a to-do to reproduce the crash on T-1786", "label": "create_task"}
+{"text": "find tickets about invoice", "label": "search_tickets"}
+{"text": "make a follow-up task for T-1138", "label": "create_task"}
+{"text": "shut T-1165, the customer confirmed", "label": "close_ticket"}
+{"text": "search the queue for invoice", "label": "search_tickets"}
+{"text": "get Marco on T-1398 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "please triage ticket T-1978", "label": "triage_ticket"}
+{"text": "send a friendly reply on T-1969", "label": "draft_reply"}
+{"text": "flag T-1657 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "page on-call about T-1695", "label": "escalate_ticket"}
+{"text": "answer the customer in T-1917", "label": "draft_reply"}
+{"text": "write back to the customer on T-1797", "label": "draft_reply"}
+{"text": "get back to the customer about T-1150", "label": "draft_reply"}
+{"text": "escalate T-1749, customer is furious", "label": "escalate_ticket"}
+{"text": "Zoe wants restaurant suggestions in Berlin", "label": "out_of_scope"}
+{"text": "find me a hotel in Austin", "label": "out_of_scope"}
+{"text": "close T-1009", "label": "close_ticket"}
+{"text": "reply to T-1960", "label": "draft_reply"}
+{"text": "set up a task for Aisha about T-1748", "label": "create_task"}
+{"text": "page on-call about T-1388", "label": "escalate_ticket"}
+{"text": "escalate T-1420, customer is furious", "label": "escalate_ticket"}
+{"text": "respond to T-1600 apologizing for the delay", "label": "draft_reply"}
+{"text": "set category and priority for T-1319", "label": "triage_ticket"}
+{"text": "can you prioritize T-1737?", "label": "triage_ticket"}
+{"text": "write a formal response to T-1097", "label": "draft_reply"}
+{"text": "classify T-1474 and set its priority", "label": "triage_ticket"}
+{"text": "search for billing tickets", "label": "search_tickets"}
+{"text": "flag T-1422 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "escalate T-1046 to Lena", "label": "escalate_ticket"}
+{"text": "get back to the customer about T-1732", "label": "draft_reply"}
+{"text": "T-1176 needs to be escalated", "label": "escalate_ticket"}
+{"text": "label T-1763 with the right category", "label": "triage_ticket"}
+{"text": "answer the customer in T-1479", "label": "draft_reply"}
+{"text": "T-1244 needs to be escalated", "label": "escalate_ticket"}
+{"text": "search for SSO tickets", "label": "search_tickets"}
+{"text": "any tickets regarding 2FA?", "label": "search_tickets"}
+{"text": "what's a good gift for Aisha", "label": "out_of_scope"}
+{"text": "T-1563 needs to be escalated", "label": "escalate_ticket"}
+{"text": "sort out the priority on T-1002", "label": "triage_ticket"}
+{"text": "make T-1135 urgent", "label": "escalate_ticket"}
+{"text": "resolve ticket T-1704", "label": "close_ticket"}
+{"text": "what's a good gift for Ravi", "label": "out_of_scope"}
+{"text": "Marco wants restaurant suggestions in Berlin", "label": "out_of_scope"}
+{"text": "write back to the customer on T-1652", "label": "draft_reply"}
+{"text": "let the customer on T-1117 know we're on it", "label": "draft_reply"}
+{"text": "T-1335 can be closed now", "label": "close_ticket"}
+{"text": "assess T-1114 and categorise it", "label": "triage_ticket"}
+{"text": "send a friendly reply on T-1603", "label": "draft_reply"}
+{"text": "what's the weather in Paris", "label": "out_of_scope"}
+{"text": "which tickets talk about login?", "label": "search_tickets"}
+{"text": "escalate T-1136", "label": "escalate_ticket"}
+{"text": "T-1396 is done, close it", "label": "close_ticket"}
+{"text": "what's the weather in Berlin", "label": "out_of_scope"}
+{"text": "sort out the priority on T-1402", "label": "triage_ticket"}
+{"text": "close out T-1714", "label": "close_ticket"}
+{"text": "escalate T-1197", "label": "escalate_ticket"}
+{"text": "write a formal response to T-1841", "label": "draft_reply"}
+{"text": "page on-call about T-1037", "label": "escalate_ticket"}
+{"text": "plan a weekend trip to Paris", "label": "out_of_scope"}
+{"text": "this is critical, escalate T-1852", "label": "escalate_ticket"}
+{"text": "set up a task for Tom about T-1680", "label": "create_task"}
+{"text": "prepare a reply to T-1644 and send it", "label": "draft_reply"}
+{"text": "answer the customer in T-1421", "label": "draft_reply"}
+{"text": "prepare a reply to T-1765 and send it", "label": "draft_reply"}
+{"text": "search for dark mode tickets", "label": "search_tickets"}
+{"text": "figure out what kind of issue T-1919 is", "label": "triage_ticket"}
+{"text": "please triage ticket T-1028", "label": "triage_ticket"}
+{"text": "sort out the priority on T-1680", "label": "triage_ticket"}
+{"text": "T-1760 needs to be escalated", "label": "escalate_ticket"}
+{"text": "set an alarm for 9 am", "label": "out_of_scope"}
+{"text": "Ravi wants restaurant suggestions in Mumbai", "label": "out_of_scope"}
+{"text": "page on-call about T-1377", "label": "escalate_ticket"}
+{"text": "sort out the priority on T-1271", "label": "triage_ticket"}
+{"text": "find tickets about billing", "label": "search_tickets"}
+{"text": "find tickets about slow dashboard", "label": "search_tickets"}
+{"text": "create a to-do to review the SSO config on T-1776", "label": "create_task"}
+{"text": "label T-1228 with the right category", "label": "triage_ticket"}
+{"text": "create a to-do to check the payment logs on T-1768", "label": "create_task"}
+{"text": "draft a response for T-1428", "label": "draft_reply"}
+{"text": "compose an email reply for T-1576", "label": "draft_reply"}
+{"text": "we fixed T-1046, mark it solved", "label": "close_ticket"}
+{"text": "can you prioritize T-1365?", "label": "triage_ticket"}
+{"text": "push T-1099 up to urgent", "label": "escalate_ticket"}
+{"text": "T-1576 is done, close it", "label": "close_ticket"}
+{"text": "what's the weather in Lima", "label": "out_of_scope"}
+{"text": "let the customer on T-1213 know we're on it", "label": "draft_reply"}
+{"text": "write a poem about Austin", "label": "out_of_scope"}
+{"text": "answer the customer in T-1643", "label": "draft_reply"}
+{"text": "triage T-1595", "label": "triage_ticket"}
+{"text": "write a formal response to T-1684", "label": "draft_reply"}
+{"text": "write back to the customer on T-1510", "label": "draft_reply"}
+{"text": "create a task to follow up next week for Aisha", "label": "create_task"}
+{"text": "T-1663 is done, close it", "label": "close_ticket"}
+{"text": "how do I bake bread", "label": "out_of_scope"}
+{"text": "answer the customer in T-1263", "label": "draft_reply"}
+{"text": "figure out what kind of issue T-1381 is", "label": "triage_ticket"}
+{"text": "remind me what day it is", "label": "out_of_scope"}
+{"text": "any tickets regarding login?", "label": "search_tickets"}
+{"text": "resolve ticket T-1926", "label": "close_ticket"}
+{"text": "bump T-1868 to urgent and assign Marco", "label": "escalate_ticket"}
+{"text": "T-1195 is done, close it", "label": "close_ticket"}
+{"text": "look up all closed tickets about billing", "label": "search_tickets"}
+{"text": "get me everything related to slow dashboard", "label": "search_tickets"}
+{"text": "page on-call about T-1818", "label": "escalate_ticket"}
+{"text": "set T-1606 to closed", "label": "close_ticket"}
+{"text": "draft a response for T-1464", "label": "draft_reply"}
+{"text": "push T-1253 up to urgent", "label": "escalate_ticket"}
+{"text": "get Ravi on T-1207 right away, it's urgent", "label": "escalate_ticket"}
+{"text": "label T-1869 with the right category", "label": "triage_ticket"}
+{"text": "list tickets mentioning SSO", "label": "search_tickets"}
+{"text": "mark T-1146 as resolved", "label": "close_ticket"}
+{"text": "T-1039 can be closed now", "label": "close_ticket"}
+{"text": "Zoe wants restaurant suggestions in Seoul", "label": "out_of_scope"}
+{"text": "set category and priority for T-1796", "label": "triage_ticket"}
+{"text": "find tickets about CSV export", "label": "search_tickets"}
+{"text": "make a follow-up task for T-1343", "label": "create_task"}
+{"text": "shut T-1889, the customer confirmed", "label": "close_ticket"}
+{"text": "work out how severe T-1004 is and tag it", "label": "triage_ticket"}
+{"text": "make T-1487 urgent", "label": "escalate_ticket"}
+{"text": "resolve ticket T-1013", "label": "close_ticket"}
+{"text": "add a task for Omar: call the customer back", "label": "create_task"}
+{"text": "raise T-1645 to the highest priority", "label": "escalate_ticket"}
+{"text": "page on-call about T-1407", "label": "escalate_ticket"}
+{"text": "who won the football match", "label": "out_of_scope"}
+{"text": "work out how severe T-1538 is and tag it", "label": "triage_ticket"}
+{"text": "flag T-1101 as urgent for engineering", "label": "escalate_ticket"}
+{"text": "what's the news in Paris", "label": "out_of_scope"}
+{"text": "we fixed T-1227, mark it solved", "label": "close_ticket"}
+{"text": "get me everything related to 2FA", "label": "search_tickets"}
+{"text": "list tickets mentioning webhook", "label": "search_tickets"}
+{"text": "we fixed T-1235, mark it solved", "label": "close_ticket"}
+{"text": "mark T-1527 done", "label": "close_ticket"}
+{"text": "answer the customer in T-1118", "label": "draft_reply"}
+{"text": "mark T-1575 as resolved", "label": "close_ticket"}
+{"text": "show closed tickets", "label": "search_tickets"}
+{"text": "remind Priya to call the customer back", "label": "create_task"}
+{"text": "set category and priority for T-1564", "label": "triage_ticket"}
+{"text": "compose an email reply for T-1359", "label": "draft_reply"}
+{"text": "run triage on T-1149", "label": "triage_ticket"}
+{"text": "T-1202 can be closed now", "label": "close_ticket"}
+{"text": "write back to the customer on T-1214", "label": "draft_reply"}
+{"text": "set T-1422 to closed", "label": "close_ticket"}
+{"text": "find me a hotel in Paris", "label": "out_of_scope"}
+{"text": "can you prioritize T-1285?", "label": "triage_ticket"}
+{"text": "which tickets talk about CSV export?", "label": "search_tickets"}
+{"text": "set T-1990 to closed", "label": "close_ticket"}
+{"text": "send a friendly reply on T-1825", "label": "draft_reply"}
+{"text": "new task: verify the refund", "label": "create_task"}
+{"text": "log an action item to check the payment logs", "label": "create_task"}
+{"text": "run triage on T-1137", "label": "triage_ticket"}
+{"text": "send a friendly reply on T-1621", "label": "draft_reply"}
+{"text": "work out how severe T-1838 is and tag it", "label": "triage_ticket"}
+{"text": "let the customer on T-1756 know we're on it", "label": "draft_reply"}
+{"text": "label T-1777 with the right category", "label": "triage_ticket"}
+{"text": "this is critical, escalate T-1156", "label": "escalate_ticket"}
+{"text": "generate a logo for Lena's band", "label": "out_of_scope"}
+{"text": "compose an email reply for T-1808", "label": "draft_reply"}
+{"text": "write a formal response to T-1419", "label": "draft_reply"}
+{"text": "T-1069 is done, close it", "label": "close_ticket"}
+{"text": "prepare a reply to T-1267 and send it", "label": "draft_reply"}
+{"text": "draft an apology for T-1352", "label": "draft_reply"}
+{"text": "plan a weekend trip to Lagos", "label": "out_of_scope"}
+{"text": "categorize T-1777", "label": "triage_ticket"}
+{"text": "assess T-1763 and categorise it", "label": "triage_ticket"}
+{"text": "create a to-do to check the payment logs on T-1671", "label": "create_task"}
+{"text": "finish off T-1709 and mark it resolved", "label": "close_ticket"}
+{"text": "let the customer on T-1623 know we're on it", "label": "draft_reply"}
+{"text": "run triage on T-1644", "label": "triage_ticket"}
+{"text": "please triage ticket T-1973", "label": "triage_ticket"}
+{"text": "set up a task for Omar about T-1018", "label": "create_task"}
+{"text": "we fixed T-1810, mark it solved", "label": "close_ticket"}

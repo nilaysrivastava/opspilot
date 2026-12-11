@@ -1,0 +1,294 @@
+{
+  "tools": [
+    {
+      "name": "search_tickets",
+      "description": "Search support tickets by text and/or status.",
+      "side_effect": false,
+      "input_schema": {
+        "$defs": {
+          "Status": {
+            "enum": [
+              "open",
+              "pending",
+              "resolved",
+              "closed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "default": "",
+            "description": "Free-text search over subject/body",
+            "maxLength": 200,
+            "title": "Query",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Status"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Optional status filter"
+          },
+          "limit": {
+            "default": 10,
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "SearchTicketsInput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_ticket",
+      "description": "Fetch one ticket with its full body.",
+      "side_effect": false,
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "ticket_id": {
+            "description": "Ticket id such as T-1001",
+            "pattern": "^T-\\d{3,6}$",
+            "title": "Ticket Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ],
+        "title": "GetTicketInput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "classify_ticket",
+      "description": "Predict a ticket's category and priority.",
+      "side_effect": false,
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "ticket_id": {
+            "description": "Ticket id such as T-1001",
+            "pattern": "^T-\\d{3,6}$",
+            "title": "Ticket Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ],
+        "title": "ClassifyTicketInput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "draft_reply",
+      "description": "Draft (but do not send) a reply to a ticket.",
+      "side_effect": false,
+      "input_schema": {
+        "$defs": {
+          "Tone": {
+            "enum": [
+              "friendly",
+              "formal",
+              "apologetic"
+            ],
+            "title": "Tone",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "ticket_id": {
+            "description": "Ticket id such as T-1001",
+            "pattern": "^T-\\d{3,6}$",
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "tone": {
+            "$ref": "#/$defs/Tone",
+            "default": "friendly"
+          }
+        },
+        "required": [
+          "ticket_id"
+        ],
+        "title": "DraftReplyInput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "create_task",
+      "description": "Create an internal follow-up task, optionally linked to a ticket.",
+      "side_effect": true,
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "maxLength": 160,
+            "minLength": 3,
+            "title": "Title",
+            "type": "string"
+          },
+          "ticket_id": {
+            "anyOf": [
+              {
+                "pattern": "^T-\\d{3,6}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ticket Id"
+          },
+          "assignee": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assignee"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "CreateTaskInput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_ticket",
+      "description": "Change a ticket's status, priority and/or category.",
+      "side_effect": true,
+      "input_schema": {
+        "$defs": {
+          "Category": {
+            "enum": [
+              "billing",
+              "bug",
+              "account",
+              "feature_request",
+              "how_to"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "Priority": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "urgent"
+            ],
+            "title": "Priority",
+            "type": "string"
+          },
+          "Status": {
+            "enum": [
+              "open",
+              "pending",
+              "resolved",
+              "closed"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "properties": {
+          "ticket_id": {
+            "description": "Ticket id such as T-1001",
+            "pattern": "^T-\\d{3,6}$",
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Status"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Priority"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "category": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/Category"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          }
+        },
+        "required": [
+          "ticket_id"
+        ],
+        "title": "UpdateTicketInput",
+        "type": "object"
+      }
+    },
+    {
+      "name": "send_reply",
+      "description": "Send a reply to the customer on a ticket.",
+      "side_effect": true,
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "ticket_id": {
+            "description": "Ticket id such as T-1001",
+            "pattern": "^T-\\d{3,6}$",
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "body": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "title": "Body",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ticket_id",
+          "body"
+        ],
+        "title": "SendReplyInput",
+        "type": "object"
+      }
+    }
+  ]
+}
